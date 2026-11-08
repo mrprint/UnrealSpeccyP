@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Soubor s tímto názvem již existuje. Přepsat jej?</string>
 	<string id="filedialog.overwrite">Přepsat</string>
 	<string id="tip.filedialog.overwrite">Nahradit existující soubor</string>
+	<string id="tip.filedialog.search">Zadejte text pro filtrování souborů podle začátku názvu. Složky se zobrazují vždy.</string>
 	<string id="filedialog.filter.all">Všechny soubory</string>
 	<string id="filedialog.filter.supported">Podporované (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Soubory snímků (*.sna;*.z80;*.szx)</string>

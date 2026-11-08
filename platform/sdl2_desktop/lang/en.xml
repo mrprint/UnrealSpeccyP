@@ -265,6 +265,7 @@
 	<string id="filedialog.overwrite_body">A file with this name already exists. Overwrite it?</string>
 	<string id="filedialog.overwrite">Overwrite</string>
 	<string id="tip.filedialog.overwrite">Replace the existing file</string>
+	<string id="tip.filedialog.search">Type to filter files by name prefix. Directories are always shown.</string>
 	<string id="filedialog.filter.all">All files</string>
 	<string id="filedialog.filter.supported">Supported (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Snapshot files (*.sna;*.z80;*.szx)</string>

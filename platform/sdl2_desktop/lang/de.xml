@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Eine Datei mit diesem Namen existiert bereits. Überschreiben?</string>
 	<string id="filedialog.overwrite">Überschreiben</string>
 	<string id="tip.filedialog.overwrite">Ersetzt die vorhandene Datei</string>
+	<string id="tip.filedialog.search">Text eingeben, um Dateien nach dem Namensanfang zu filtern. Ordner werden immer angezeigt.</string>
 	<string id="filedialog.filter.all">Alle Dateien</string>
 	<string id="filedialog.filter.supported">Unterstützt (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Snapshot-Dateien (*.sna;*.z80;*.szx)</string>

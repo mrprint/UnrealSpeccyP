@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Plik o tej nazwie już istnieje. Nadpisać go?</string>
 	<string id="filedialog.overwrite">Nadpisz</string>
 	<string id="tip.filedialog.overwrite">Zastąp istniejący plik</string>
+	<string id="tip.filedialog.search">Wpisz tekst, aby filtrować pliki według początku nazwy. Foldery są zawsze widoczne.</string>
 	<string id="filedialog.filter.all">Wszystkie pliki</string>
 	<string id="filedialog.filter.supported">Obsługiwane (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Pliki migawek (*.sna;*.z80;*.szx)</string>

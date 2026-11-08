@@ -141,6 +141,12 @@ void SetStatusText(const char* text);
 
 // --- menu bar + About window + window-size/quick-save state (sdl2_desktop_menu.cpp) ---
 void InitMenu(); // call once after Init(), sets the "Ready..." status text
+// Opens `path` in the emulator and reports it the way File > Open always did:
+// "File open OK/FAILED" in the status bar and, on success, Quick Save becomes
+// available. Every way of opening a file (the Open browser, drag'n'drop, the
+// command line) goes through this one function. Returns what
+// Handler()->OnOpenFile() returned.
+bool OpenFileWithFeedback(const char* path);
 void DrawMenuBar();
 // Draws the About window if open, and the file-browser-driven Open/Save flows.
 void DrawMenuDialogs();

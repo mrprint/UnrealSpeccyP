@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Már létezik ilyen nevű fájl. Felülírja?</string>
 	<string id="filedialog.overwrite">Felülírás</string>
 	<string id="tip.filedialog.overwrite">A meglévő fájl cseréje</string>
+	<string id="tip.filedialog.search">Gépeljen a fájlok név eleje szerinti szűréséhez. A mappák mindig megjelennek.</string>
 	<string id="filedialog.filter.all">Minden fájl</string>
 	<string id="filedialog.filter.supported">Támogatott (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Pillanatkép fájlok (*.sna;*.z80;*.szx)</string>

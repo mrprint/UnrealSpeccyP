@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Já existe um ficheiro com este nome. Substituir?</string>
 	<string id="filedialog.overwrite">Substituir</string>
 	<string id="tip.filedialog.overwrite">Substituir o ficheiro existente</string>
+	<string id="tip.filedialog.search">Escreva para filtrar os ficheiros pelo início do nome. As pastas são sempre apresentadas.</string>
 	<string id="filedialog.filter.all">Todos os ficheiros</string>
 	<string id="filedialog.filter.supported">Suportados (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Ficheiros de captura (*.sna;*.z80;*.szx)</string>

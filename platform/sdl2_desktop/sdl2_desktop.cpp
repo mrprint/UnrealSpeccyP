@@ -461,7 +461,10 @@ void Loop1()
 		case SDL_DROPFILE:
 			if(e.drop.file)
 			{
-				Handler()->OnOpenFile(e.drop.file);
+				// The same path as File > Open: status bar text, and Quick Save
+				// becomes available. A dropped unsupported file or a folder
+				// just reports FAILED.
+				xImGui::OpenFileWithFeedback(e.drop.file);
 				SDL_free(e.drop.file);
 			}
 			break;
@@ -696,7 +699,7 @@ int main(int argc, char* argv[])
 		return -1;
 	}
 	if(argc > 1)
-		xPlatform::Handler()->OnOpenFile(argv[1]);
+		xPlatform::xImGui::OpenFileWithFeedback(argv[1]);
 	xPlatform::Loop();
 	xPlatform::Done();
 	return 0;

@@ -30,9 +30,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <SDL.h>
 #include <cmath>
+#include <utility>
 #include "imgui.h"
 #include "imgui_shared.h"
 #include "sdl2_desktop_filedialog.h"
+#include "sdl2_desktop_fs.h"
 #include "../../tools/options.h"
 #include "../../options_common.h"
 
@@ -66,15 +68,78 @@ static void OnReset()
 		SetStatusText(Tr("status.reset.failed"));
 }
 
-static void OnOpenFileConfirmed(const std::string& path)
+// The file the last Open/Save worked on, or an empty path if there is none.
+// OpLastFile() starts out holding the profile *folder* (see Init() in
+// sdl2_desktop.cpp), and a folder is neither something to pre-select in the
+// Open browser nor a name worth pre-filling in the Save one.
+static xFs::path LastOpenedFile()
 {
-	if(Handler()->OnOpenFile(path.c_str()))
+	const char* last = OpLastFile();
+	if(!last || !*last)
+		return xFs::path();
+	xFs::path p(last);
+	return xFs::is_directory(p) ? xFs::path() : p;
+}
+
+// Where the Open/Save browsers should start. OpLastFile() is not always a plain
+// file path: a file opened out of an archive is recorded as
+// "E:\temp\game.zip/Inner/dir/game.tap". The zip is a *file*, so that path has
+// no folder of its own - neither it nor its parent text exists on disk, and a
+// browser started there would fall back to the current directory (the folder
+// of the executable). Walk up to the first real folder instead; the first real
+// file met on the way (the archive itself) is what the Open browser points at.
+struct StartLocation
+{
+	xFs::path dir;  // empty if nothing on the way up is a folder
+	xFs::path file; // empty if nothing on the way up is a file
+};
+
+static StartLocation LastLocation()
+{
+	StartLocation loc;
+	const char* last = OpLastFile();
+	if(!last || !*last)
+		return loc;
+	xFs::path p(last);
+	// The cap only guards against a parent_path() that never converges.
+	for(int i = 0; i < 64 && !p.empty(); ++i)
+	{
+		if(xFs::is_directory(p))
+		{
+			loc.dir = p;
+			break;
+		}
+		if(loc.file.empty() && xFs::exists(p))
+			loc.file = p;
+		xFs::path parent = p.parent_path();
+		if(parent == p)
+			break;
+		p = parent;
+	}
+	return loc;
+}
+
+static std::string StartDir(const StartLocation& loc)
+{
+	return loc.dir.empty() ? std::string(OpLastFolder()) : loc.dir.string();
+}
+
+bool OpenFileWithFeedback(const char* path)
+{
+	const bool ok = Handler()->OnOpenFile(path);
+	if(ok)
 	{
 		SetStatusText(Tr("status.file_open.ok"));
 		g_quick_save_enabled = true;
 	}
 	else
 		SetStatusText(Tr("status.file_open.failed"));
+	return ok;
+}
+
+static void OnOpenFileConfirmed(const std::string& path)
+{
+	OpenFileWithFeedback(path.c_str());
 }
 
 static void OnOpenFileAction()
@@ -93,7 +158,17 @@ static void OnOpenFileAction()
 		{Tr("filedialog.filter.tape"), {"tap","csw","tzx"}},
 		{Tr("filedialog.filter.zip"), {"zip"}},
 	};
-	OpenFileBrowser(Tr("filedialog.title.open"), OpLastFolder(), filters, false, "", OnOpenFileConfirmed);
+	// Open in the folder of whatever was last opened (OpLastFolder()) and point
+	// at that file itself if it's still there: pre-selected + scrolled into
+	// view, so a click on Open re-loads exactly what was open before.
+	const StartLocation loc = LastLocation();
+	FileDialogRequest request;
+	request.title = Tr("filedialog.title.open");
+	request.start_dir = StartDir(loc);
+	request.filters = std::move(filters);
+	request.start_file = loc.file.filename(); // for a file taken from an archive: the archive
+	request.on_confirm = OnOpenFileConfirmed;
+	OpenFileBrowser(std::move(request));
 }
 
 static void OnSaveFileConfirmed(const std::string& path)
@@ -110,7 +185,19 @@ static void OnSaveFileAction()
 		{Tr("filedialog.filter.snapshot_save"), {"sna"}},
 		{Tr("filedialog.filter.screenshot"), {"png"}},
 	};
-	OpenFileBrowser(Tr("filedialog.title.save"), OpLastFolder(), filters, true, "", OnSaveFileConfirmed);
+	// Same folder as the last file; the name field is pre-filled with its stem
+	// (no extension) so confirming lands on <stem>.sna - or .png after
+	// switching to the screenshot filter - instead of forcing a retype. The
+	// browser appends the active filter's extension unless the name already
+	// ends in a known one (see FileDialogRequest::default_name).
+	FileDialogRequest request;
+	request.title = Tr("filedialog.title.save");
+	request.start_dir = StartDir(LastLocation());
+	request.filters = std::move(filters);
+	request.save_mode = true;
+	request.default_name = LastOpenedFile().stem().string();
+	request.on_confirm = OnSaveFileConfirmed;
+	OpenFileBrowser(std::move(request));
 }
 
 static void OnFullScreenToggle()

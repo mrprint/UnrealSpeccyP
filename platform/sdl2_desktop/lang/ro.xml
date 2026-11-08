@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Există deja un fișier cu acest nume. Îl suprascrii?</string>
 	<string id="filedialog.overwrite">Suprascrie</string>
 	<string id="tip.filedialog.overwrite">Înlocuiește fișierul existent</string>
+	<string id="tip.filedialog.search">Tastați pentru a filtra fișierele după începutul numelui. Folderele sunt afișate întotdeauna.</string>
 	<string id="filedialog.filter.all">Toate fișierele</string>
 	<string id="filedialog.filter.supported">Compatibile (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Fișiere instantanee (*.sna;*.z80;*.szx)</string>

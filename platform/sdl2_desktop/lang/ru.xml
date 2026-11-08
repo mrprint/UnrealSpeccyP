@@ -258,6 +258,7 @@
 	<string id="filedialog.overwrite_body">Файл с таким именем уже существует. Перезаписать его?</string>
 	<string id="filedialog.overwrite">Перезаписать</string>
 	<string id="tip.filedialog.overwrite">Заменить существующий файл</string>
+	<string id="tip.filedialog.search">Введите текст, чтобы отфильтровать файлы по началу имени. Папки показываются всегда.</string>
 	<string id="filedialog.filter.all">Все файлы</string>
 	<string id="filedialog.filter.supported">Поддерживаемые (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Файлы снимков (*.sna;*.z80;*.szx)</string>

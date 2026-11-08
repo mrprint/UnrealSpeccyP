@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Датотека са овим именом већ постоји. Преписати је?</string>
 	<string id="filedialog.overwrite">Препиши</string>
 	<string id="tip.filedialog.overwrite">Замени постојећу датотеку</string>
+	<string id="tip.filedialog.search">Унесите текст да бисте филтрирали датотеке према почетку назива. Фасцикле се увек приказују.</string>
 	<string id="filedialog.filter.all">Све датотеке</string>
 	<string id="filedialog.filter.supported">Подржано (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Датотеке снимака (*.sna;*.z80;*.szx)</string>

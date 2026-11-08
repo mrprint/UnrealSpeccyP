@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Failas tokiu pavadinimu jau yra. Perrašyti jį?</string>
 	<string id="filedialog.overwrite">Perrašyti</string>
 	<string id="tip.filedialog.overwrite">Perrašyti esamą failą</string>
+	<string id="tip.filedialog.search">Įveskite tekstą, kad failai būtų filtruojami pagal pavadinimo pradžią. Aplankai rodomi visada.</string>
 	<string id="filedialog.filter.all">Visi failai</string>
 	<string id="filedialog.filter.supported">Palaikomi (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Momentinių kopijų failai (*.sna;*.z80;*.szx)</string>

@@ -44,14 +44,31 @@ struct FileDialogFilter {
     std::vector<std::string> extensions;  // lowercase, no dot: {"sna","z80","szx"} - empty = match anything
 };
 
-// Opens the browser overlay (closes any previous instance). `on_confirm` is
-// invoked once, with the chosen absolute path, when the user accepts; never
-// invoked if they cancel. `save_mode` switches Open-style single-click-opens-
-// folder/select-file behaviour to Save-style (name field + overwrite prompt).
-void OpenFileBrowser(const std::string& title, const std::string& start_dir,
-    std::vector<FileDialogFilter> filters, bool save_mode,
-    const std::string& default_name,
-    std::function<void(const std::string& path)> on_confirm);
+// Everything OpenFileBrowser() needs to know. A struct instead of a long
+// positional list: default_name and start_file are both plain strings, and
+// swapping them compiles without a murmur.
+struct FileDialogRequest {
+    std::string title;
+    std::string start_dir;                 // empty or missing folder = the current directory
+    std::vector<FileDialogFilter> filters; // the first one is active when the browser opens
+    bool save_mode = false;                // Save-style (name field + overwrite prompt) instead of Open-style
+    // Save mode only: pre-fills the name field. When the confirmed name has no
+    // extension of a known type (none of the filters' extensions), the active
+    // filter's first extension is appended - so "game" and "game.v1.0" both
+    // become "<name>.sna" under the snapshot filter.
+    std::string default_name;
+    // Open mode only: if non-empty and present in start_dir's listing, that
+    // file is pre-selected, scrolled into view on first appearance, and made
+    // the keyboard nav's starting point; otherwise silently ignored (file
+    // renamed/deleted since last open, or filtered out by the active filter).
+    std::string start_file;
+    // Invoked once, with the chosen absolute path, when the user accepts;
+    // never invoked if they cancel.
+    std::function<void(const std::string& path)> on_confirm;
+};
+
+// Opens the browser overlay (closes any previous instance).
+void OpenFileBrowser(FileDialogRequest request);
 
 // Draws the browser if one is open. Call once per frame, alongside the other
 // EndFrame()-time windows. No-op if nothing is open.

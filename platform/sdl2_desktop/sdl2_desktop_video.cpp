@@ -899,6 +899,13 @@ bool InitVideo()
 	// landing on the desktop's own refresh rate.
 	if(!g_gl_window.Create(Handler()->WindowCaption(), pos.x, pos.y, size.x, size.y, flags))
 		return false;
+	// Drag'n'drop needs no opt-in here: SDL2 delivers SDL_DROPFILE automatically
+	// (Windows via WM_DROPFILES -> SDL_SendDropFile(), X11 likewise), and Loop1()
+	// in sdl2_desktop.cpp already routes each one to Handler()->OnOpenFile().
+	// Wayland needs nothing either: SDL2's Wayland backend (data-device protocol)
+	// turns a dropped text/uri-list into the same SDL_DROPFILE events - provided
+	// the SDL2 in use is new enough to have that code and the compositor offers
+	// the list.
 	SDL_SetWindowMinimumSize(g_gl_window.window, 320, 240); // org_size
 	SDL_GL_MakeCurrent(g_gl_window.window, g_gl_window.context());
 	SDL_GL_SetSwapInterval(1); // vsync - single thread, no render-thread hand-off needed

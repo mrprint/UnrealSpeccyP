@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Υπάρχει ήδη αρχείο με αυτό το όνομα. Να αντικατασταθεί;</string>
 	<string id="filedialog.overwrite">Αντικατάσταση</string>
 	<string id="tip.filedialog.overwrite">Αντικατάσταση του υπάρχοντος αρχείου</string>
+	<string id="tip.filedialog.search">Πληκτρολογήστε για φιλτράρισμα αρχείων με βάση την αρχή του ονόματος. Οι φάκελοι εμφανίζονται πάντα.</string>
 	<string id="filedialog.filter.all">Όλα τα αρχεία</string>
 	<string id="filedialog.filter.supported">Υποστηριζόμενα (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Αρχεία στιγμιότυπου (*.sna;*.z80;*.szx)</string>

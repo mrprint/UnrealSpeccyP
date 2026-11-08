@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Datoteka s tem imenom že obstaja. Jo želite prepisati?</string>
 	<string id="filedialog.overwrite">Prepiši</string>
 	<string id="tip.filedialog.overwrite">Zamenjaj obstoječo datoteko</string>
+	<string id="tip.filedialog.search">Vnesite besedilo za filtriranje datotek glede na začetek imena. Mape so vedno prikazane.</string>
 	<string id="filedialog.filter.all">Vse datoteke</string>
 	<string id="filedialog.filter.supported">Podprto (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Datoteke posnetkov (*.sna;*.z80;*.szx)</string>

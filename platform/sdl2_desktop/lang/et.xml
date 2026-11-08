@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Selle nimega fail on juba olemas. Kas kirjutada see üle?</string>
 	<string id="filedialog.overwrite">Kirjuta üle</string>
 	<string id="tip.filedialog.overwrite">Kirjuta olemasolev fail üle</string>
+	<string id="tip.filedialog.search">Sisesta tekst, et filtreerida faile nime alguse järgi. Kaustad on alati nähtaval.</string>
 	<string id="filedialog.filter.all">Kõik failid</string>
 	<string id="filedialog.filter.supported">Toetatud (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Hetktõmmisefailid (*.sna;*.z80;*.szx)</string>

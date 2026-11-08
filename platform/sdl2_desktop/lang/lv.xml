@@ -238,6 +238,7 @@
 	<string id="filedialog.overwrite_body">Fails ar šādu nosaukumu jau pastāv. Pārrakstīt to?</string>
 	<string id="filedialog.overwrite">Pārrakstīt</string>
 	<string id="tip.filedialog.overwrite">Aizstāt esošo failu</string>
+	<string id="tip.filedialog.search">Ievadiet tekstu, lai filtrētu failus pēc nosaukuma sākuma. Mapes vienmēr tiek rādītas.</string>
 	<string id="filedialog.filter.all">Visi faili</string>
 	<string id="filedialog.filter.supported">Atbalstīti (*.sna;*.z80;*.szx;*.rzx;*.trd;*.scl;*.fdi;*.tap;*.csw;*.tzx;*.zip)</string>
 	<string id="filedialog.filter.snapshot">Momentuzņēmumu faili (*.sna;*.z80;*.szx)</string>
