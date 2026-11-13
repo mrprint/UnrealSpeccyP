@@ -46,6 +46,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "sdl2_desktop_emulation.h"
 #include "sdl2_desktop_fullborder.h"
 #include "sdl2_desktop_gamepad.h"
+#include "sdl2_desktop_input.h"
 #include "../../options_common.h"
 #include "../../tools/options.h"
 #include "../../tools/tick.h"
@@ -323,6 +324,53 @@ static xPacing::FrameScheduler frame_sched;
 
 #ifdef SDL_USE_JOYSTICK
 static JoystickMapper joystick_mapper;
+
+// The flags a gamepad key went down with, kept per player and key so that a
+// release after the joystick type was switched still undoes the key that was
+// actually pressed. This has to outlive a single frame - it used to be a
+// function-local static - so that a profile change can release it on purpose.
+struct GamepadHeldKey
+{
+	bool held = false;
+	dword flags = 0;
+};
+static GamepadHeldKey gamepad_held[2][256];
+
+void ResetGamepadPlayer(int player_index)
+{
+	if(player_index < 0 || player_index >= 2)
+		return;
+
+	const std::vector<JoystickMapper::EmulatedKeyEvent> events = joystick_mapper.ReleaseAll(player_index);
+	for(const auto& ke : events)
+	{
+		GamepadHeldKey& hk = gamepad_held[player_index][(unsigned char)ke.key];
+		const dword flags = hk.held ? hk.flags : OpJoyKeyFlags();
+		KeySource source;
+		source.key = ke.key;
+		source.joy_flags = flags;
+		source.cursor_dir = IsCursorDirection(ke.key, flags);
+		ReleaseKeySource(source);
+		hk.held = false;
+	}
+
+	// A last pass over the table: ReleaseAll() should have reported every key
+	// the player held, and whatever is still marked held here is released too,
+	// so that nothing of the old mapping survives the change.
+	for(int i = 0; i < 256; ++i)
+	{
+		GamepadHeldKey& hk = gamepad_held[player_index][i];
+		if(!hk.held)
+			continue;
+		const char key = (char)i;
+		KeySource source;
+		source.key = key;
+		source.joy_flags = hk.flags;
+		source.cursor_dir = IsCursorDirection(key, hk.flags);
+		ReleaseKeySource(source);
+		hk.held = false;
+	}
+}
 #endif//SDL_USE_JOYSTICK
 
 // SDL events that might be consumed by Dear ImGui (keyboard/mouse) are
@@ -454,9 +502,17 @@ void Loop1()
 		case SDL_WINDOWEVENT:
 			// Focus loss (alt-tab, and the exclusive-fullscreen mode switch of
 			// "Native refresh") can swallow key-ups; nothing the user was
-			// holding in the emulator may outlive it - see ReleaseAllKeys().
+			// holding in the emulator may outlive it - ReleaseAllKeys() for the
+			// keyboard, ResetGamepadPlayer() for what the gamepads hold, which
+			// ReleaseAllKeys() does not cover.
 			if(e.window.event == SDL_WINDOWEVENT_FOCUS_LOST || e.window.event == SDL_WINDOWEVENT_MINIMIZED)
+			{
 				ReleaseAllKeys();
+#ifdef SDL_USE_JOYSTICK
+				ResetGamepadPlayer(0);
+				ResetGamepadPlayer(1);
+#endif//SDL_USE_JOYSTICK
+			}
 			break;
 		case SDL_DROPFILE:
 			if(e.drop.file)
@@ -594,24 +650,27 @@ void Loop1()
 		// produced (Cursor '5' vs QAOP 'O'...), so the flags a key went down
 		// with are remembered per player and key, as ProcessKey() does for the
 		// keyboard.
-		static struct { bool held; dword flags; } held_keys[2][256];
 		for(const auto& ke : key_events)
 		{
-			auto& hk = held_keys[player][(unsigned char)ke.key];
-			dword flags;
+			GamepadHeldKey& hk = gamepad_held[player][(unsigned char)ke.key];
+			KeySource source;
+			source.key = ke.key;
 			if(ke.is_down)
 			{
-				flags = OpJoyKeyFlags();
+				source.joy_flags = OpJoyKeyFlags();
 				hk.held = true;
-				hk.flags = flags;
-				flags |= KF_DOWN;
+				hk.flags = source.joy_flags;
 			}
 			else
 			{
-				flags = hk.held ? hk.flags : OpJoyKeyFlags();
+				source.joy_flags = hk.held ? hk.flags : OpJoyKeyFlags();
 				hk.held = false;
 			}
-			Handler()->OnKey(ke.key, flags);
+			source.cursor_dir = IsCursorDirection(ke.key, source.joy_flags);
+			if(ke.is_down)
+				PressKeySource(source);
+			else
+				ReleaseKeySource(source);
 		}
 	}
 #endif//SDL_USE_JOYSTICK

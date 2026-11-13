@@ -30,11 +30,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <SDL.h>
 #include <cmath>
+#include <cstring>
 #include <utility>
 #include "imgui.h"
 #include "imgui_shared.h"
 #include "sdl2_desktop_filedialog.h"
 #include "sdl2_desktop_fs.h"
+#include "../io.h"
 #include "../../tools/options.h"
 #include "../../options_common.h"
 
@@ -119,13 +121,40 @@ static StartLocation LastLocation()
 	return loc;
 }
 
+// The folder the last opened or saved file sits in. OpLastFolder() answers the
+// same question, but out of a fixed buffer of MAX_PATH_LEN while OpLastFile()
+// can hold a longer path than that, so the folder is taken from the dynamic
+// string here instead.
+static std::string FolderFromLastFile()
+{
+	const char* last = OpLastFile();
+	if(!last || !*last)
+		return std::string();
+	std::string path(last);
+	if(path.back() == '/' || path.back() == '\\')
+		return path;
+	const size_t slash = path.find_last_of("/\\");
+	if(slash == std::string::npos)
+		return std::string();
+	return path.substr(0, slash + 1);
+}
+
 static std::string StartDir(const StartLocation& loc)
 {
-	return loc.dir.empty() ? std::string(OpLastFolder()) : loc.dir.string();
+	return loc.dir.empty() ? FolderFromLastFile() : loc.dir.string();
 }
 
 bool OpenFileWithFeedback(const char* path)
 {
+	// Opening works through file types that keep the name in a fixed
+	// MAX_PATH_LEN buffer (an archive entry is recorded as the archive plus the
+	// name inside it), so an overlong path is refused here rather than handed
+	// to them.
+	if(!path || strlen(path) >= xIo::MAX_PATH_LEN)
+	{
+		SetStatusText(Tr("status.file_open.failed"));
+		return false;
+	}
 	const bool ok = Handler()->OnOpenFile(path);
 	if(ok)
 	{
@@ -173,6 +202,13 @@ static void OnOpenFileAction()
 
 static void OnSaveFileConfirmed(const std::string& path)
 {
+	// OnSaveFile() copies the name into a fixed MAX_PATH_LEN buffer, so a name
+	// that does not fit is refused here instead of being handed to that copy.
+	if(path.size() >= xIo::MAX_PATH_LEN)
+	{
+		SetStatusText(Tr("status.file_save.failed"));
+		return;
+	}
 	if(Handler()->OnSaveFile(path.c_str()))
 		SetStatusText(Tr("status.file_save.ok"));
 	else

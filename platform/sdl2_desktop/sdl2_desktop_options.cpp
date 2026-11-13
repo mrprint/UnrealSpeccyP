@@ -53,6 +53,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "imgui.h"
 #include "imgui_shared.h"
 #include "sdl2_desktop_gamepad.h"
+#include "sdl2_desktop_input.h"
 #include "sdl2_desktop_emulation.h"
 #include "../../tools/options.h"
 #include "../../options_common.h"
@@ -105,7 +106,10 @@ public:
 	void Load()
 	{
 		for(int i = 0; i < 2; ++i)
+		{
 			m_profiles[i] = LoadProfileFromOptions(i);
+			m_loaded_profiles[i] = m_profiles[i];
+		}
 		RefreshDeviceList();
 		StopCapture();
 	}
@@ -115,9 +119,16 @@ public:
 	{
 		for(int i = 0; i < 2; ++i)
 		{
+			// The mapping of this player changed: let go of what the old one
+			// held before the new one starts producing events, otherwise a
+			// direction or a fire button held across the change stays down.
+			if(SerializeProfile(m_loaded_profiles[i]) != SerializeProfile(m_profiles[i]))
+				ResetGamepadPlayer(i);
+
 			SaveProfileToOptions(i, m_profiles[i]);
 			if(!m_profiles[i].device_key.empty())
 				GamepadBackend().RefreshDeviceState(m_profiles[i].device_key);
+			m_loaded_profiles[i] = m_profiles[i];
 		}
 	}
 
@@ -155,6 +166,9 @@ public:
 
 private:
 	JoystickProfile m_profiles[2];
+	// The profiles as the dialog read them: the mapping that can be holding
+	// keys right now, as opposed to m_profiles, which is being edited.
+	JoystickProfile m_loaded_profiles[2];
 	std::vector<WxGamepadBackend::DeviceInfo> m_devices;
 	int m_capturing_player = -1;
 	EEmulatedJoystickInput m_capturing_input = EEmulatedJoystickInput::UP;

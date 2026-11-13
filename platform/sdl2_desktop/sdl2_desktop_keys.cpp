@@ -27,6 +27,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <map>
 #include "../../tools/options.h"
 #include "../../options_common.h"
+#include "sdl2_desktop_input.h"
 
 namespace xPlatform
 {
@@ -51,8 +52,10 @@ static bool PreProcessKey(SDL_Event& e)
 	return false;
 }
 
-static byte TranslateKey(SDL_Keycode _key, dword& _flags)
+static byte TranslateKey(SDL_Keycode _key, dword& _flags, bool& _implicit_shift, bool& _implicit_alt)
 {
+	_implicit_shift = false;
+	_implicit_alt = false;
 	switch(_key)
 	{
 	case SDLK_BACKQUOTE:
@@ -64,9 +67,11 @@ static byte TranslateKey(SDL_Keycode _key, dword& _flags)
 	case SDLK_RETURN:	return 'e';
 	case SDLK_BACKSPACE:
 		_flags |= KF_SHIFT;
+		_implicit_shift = true;
 		return '0';
 	case SDLK_QUOTE:
 		_flags |= KF_ALT;
+		_implicit_alt = true;
 		if(_flags&KF_SHIFT)
 		{
 			_flags &= ~KF_SHIFT;
@@ -76,6 +81,7 @@ static byte TranslateKey(SDL_Keycode _key, dword& _flags)
 			return '7';
 	case SDLK_COMMA:
 		_flags |= KF_ALT;
+		_implicit_alt = true;
 		if(_flags&KF_SHIFT)
 		{
 			_flags &= ~KF_SHIFT;
@@ -85,6 +91,7 @@ static byte TranslateKey(SDL_Keycode _key, dword& _flags)
 			return 'N';
 	case SDLK_PERIOD:
 		_flags |= KF_ALT;
+		_implicit_alt = true;
 		if(_flags&KF_SHIFT)
 		{
 			_flags &= ~KF_SHIFT;
@@ -94,6 +101,7 @@ static byte TranslateKey(SDL_Keycode _key, dword& _flags)
 			return 'M';
 	case SDLK_SEMICOLON:
 		_flags |= KF_ALT;
+		_implicit_alt = true;
 		if(_flags&KF_SHIFT)
 		{
 			_flags &= ~KF_SHIFT;
@@ -103,6 +111,7 @@ static byte TranslateKey(SDL_Keycode _key, dword& _flags)
 			return 'O';
 	case SDLK_SLASH:
 		_flags |= KF_ALT;
+		_implicit_alt = true;
 		if(_flags&KF_SHIFT)
 		{
 			_flags &= ~KF_SHIFT;
@@ -112,6 +121,7 @@ static byte TranslateKey(SDL_Keycode _key, dword& _flags)
 			return 'V';
 	case SDLK_MINUS:
 		_flags |= KF_ALT;
+		_implicit_alt = true;
 		if(_flags&KF_SHIFT)
 		{
 			_flags &= ~KF_SHIFT;
@@ -121,6 +131,7 @@ static byte TranslateKey(SDL_Keycode _key, dword& _flags)
 			return 'J';
 	case SDLK_EQUALS:
 		_flags |= KF_ALT;
+		_implicit_alt = true;
 		if(_flags&KF_SHIFT)
 		{
 			_flags &= ~KF_SHIFT;
@@ -131,6 +142,8 @@ static byte TranslateKey(SDL_Keycode _key, dword& _flags)
 	case SDLK_TAB:
 		_flags |= KF_ALT;
 		_flags |= KF_SHIFT;
+		_implicit_alt = true;
+		_implicit_shift = true;
 		return 0;
 	case SDLK_LEFT:		return 'l';
 	case SDLK_RIGHT:	return 'r';
@@ -164,15 +177,166 @@ struct PressedKey
 {
 	byte key;
 	dword joy_flags;
+	bool implicit_shift;
+	bool implicit_alt;
+	bool physical_shift;
+	bool physical_alt;
+	bool cursor_dir;
 };
 static std::map<SDL_Scancode, PressedKey> pressed_keys;
+
+// ---------------------------------------------------------------------------
+// The counting behind PressKeySource()/ReleaseKeySource() (why it is needed:
+// sdl2_desktop_input.h). A key and the caps/symbol shift bits are counted per
+// source, so Handler()->OnKey() hears about the first down and the last up of
+// each of them only.
+// ---------------------------------------------------------------------------
+
+struct KeyGroup
+{
+	int refs = 0;
+	int implicit_shift_refs = 0;
+	int implicit_alt_refs = 0;
+};
+
+static std::map<std::pair<unsigned char, dword>, KeyGroup> key_groups;
+static int physical_shift_refs = 0;
+static int physical_alt_refs = 0;
+static int implicit_shift_refs = 0;
+static int implicit_alt_refs = 0;
+static int cursor_dir_refs = 0;
+
+bool IsCursorDirection(char key, dword joy_flags)
+{
+	if(!(joy_flags & (KF_CURSOR | KF_CURSORENTER)))
+		return false;
+	return key == 'l' || key == 'r' || key == 'u' || key == 'd';
+}
+
+static dword CurrentModifiers()
+{
+	dword flags = 0;
+	if(physical_shift_refs || implicit_shift_refs || cursor_dir_refs)
+		flags |= KF_SHIFT;
+	if(physical_alt_refs || implicit_alt_refs)
+		flags |= KF_ALT;
+	return flags;
+}
+
+// Tells the handler about one event, then puts caps shift back when that event
+// turned it off while another source still holds it: in Cursor/CursorEnter a
+// direction sets shift=down and 'f' (fire) sets shift=false, so a single one of
+// them can clear the shared 'c' bit that something else still needs.
+static void ForwardKey(char key, dword flags, dword modifiers)
+{
+	Handler()->OnKey(key, flags);
+	if((modifiers & KF_SHIFT) &&
+		(flags & (KF_CURSOR | KF_CURSORENTER)) &&
+		(key == 'f' || IsCursorDirection(key, flags)))
+		Handler()->OnKey('c', KF_DOWN | KF_SHIFT);
+}
+
+void PressKeySource(const KeySource& source)
+{
+	const dword before = CurrentModifiers();
+	if(source.physical_shift)
+		++physical_shift_refs;
+	if(source.physical_alt)
+		++physical_alt_refs;
+
+	const std::pair<unsigned char, dword> id((unsigned char)source.key, source.joy_flags);
+	KeyGroup& group = key_groups[id];
+	if(group.refs == 0)
+	{
+		if(source.implicit_shift)
+		{
+			group.implicit_shift_refs = 1;
+			++implicit_shift_refs;
+		}
+		if(source.implicit_alt)
+		{
+			group.implicit_alt_refs = 1;
+			++implicit_alt_refs;
+		}
+		if(source.cursor_dir)
+			++cursor_dir_refs;
+	}
+	else
+	{
+		if(source.implicit_shift)
+		{
+			++group.implicit_shift_refs;
+			++implicit_shift_refs;
+		}
+		if(source.implicit_alt)
+		{
+			++group.implicit_alt_refs;
+			++implicit_alt_refs;
+		}
+	}
+	++group.refs;
+
+	const dword after = CurrentModifiers();
+	if(group.refs == 1 || before != after)
+		ForwardKey(source.key, KF_DOWN | source.joy_flags | after, after);
+}
+
+void ReleaseKeySource(const KeySource& source)
+{
+	const std::pair<unsigned char, dword> id((unsigned char)source.key, source.joy_flags);
+	std::map<std::pair<unsigned char, dword>, KeyGroup>::iterator it = key_groups.find(id);
+	if(it == key_groups.end() || it->second.refs <= 0)
+		return;
+
+	const dword before = CurrentModifiers();
+	KeyGroup& group = it->second;
+
+	if(source.physical_shift)
+		--physical_shift_refs;
+	if(source.physical_alt)
+		--physical_alt_refs;
+	if(source.implicit_shift && group.implicit_shift_refs > 0)
+	{
+		--group.implicit_shift_refs;
+		--implicit_shift_refs;
+	}
+	if(source.implicit_alt && group.implicit_alt_refs > 0)
+	{
+		--group.implicit_alt_refs;
+		--implicit_alt_refs;
+	}
+	if(group.refs == 1 && source.cursor_dir)
+		--cursor_dir_refs;
+	--group.refs;
+
+	const dword after = CurrentModifiers();
+	if(group.refs == 0)
+	{
+		ForwardKey(source.key, source.joy_flags | after, after);
+		key_groups.erase(it);
+	}
+	else if(before != after)
+	{
+		// The key stays held, but its modifiers changed. Re-assert the key so
+		// the handler updates caps/symbol shift without clearing the key.
+		ForwardKey(source.key, KF_DOWN | source.joy_flags | after, after);
+	}
+}
 
 static void ReleaseKey(SDL_Scancode sc)
 {
 	std::map<SDL_Scancode, PressedKey>::iterator it = pressed_keys.find(sc);
 	if(it == pressed_keys.end())
 		return;
-	Handler()->OnKey(it->second.key, it->second.joy_flags);
+	KeySource source;
+	source.key = (char)it->second.key;
+	source.joy_flags = it->second.joy_flags;
+	source.implicit_shift = it->second.implicit_shift;
+	source.implicit_alt = it->second.implicit_alt;
+	source.physical_shift = it->second.physical_shift;
+	source.physical_alt = it->second.physical_alt;
+	source.cursor_dir = it->second.cursor_dir;
+	ReleaseKeySource(source);
 	pressed_keys.erase(it);
 }
 
@@ -218,12 +382,30 @@ void ProcessKey(SDL_Event& e)
 				flags |= KF_ALT;
 			if(e.key.keysym.mod&KMOD_SHIFT)
 				flags |= KF_SHIFT;
-			byte key = TranslateKey(e.key.keysym.sym, flags);
+
+			bool implicit_shift = false;
+			bool implicit_alt = false;
+			byte key = TranslateKey(e.key.keysym.sym, flags, implicit_shift, implicit_alt);
+
 			PressedKey pk;
 			pk.key = key;
 			pk.joy_flags = OpJoyKeyFlags();
+			pk.implicit_shift = implicit_shift;
+			pk.implicit_alt = implicit_alt;
+			pk.physical_shift = (e.key.keysym.sym == SDLK_LSHIFT || e.key.keysym.sym == SDLK_RSHIFT);
+			pk.physical_alt = (e.key.keysym.sym == SDLK_LALT || e.key.keysym.sym == SDLK_RALT);
+			pk.cursor_dir = IsCursorDirection((char)key, pk.joy_flags);
 			pressed_keys[e.key.keysym.scancode] = pk;
-			Handler()->OnKey(key, flags);
+
+			KeySource source;
+			source.key = (char)key;
+			source.joy_flags = pk.joy_flags;
+			source.implicit_shift = implicit_shift;
+			source.implicit_alt = implicit_alt;
+			source.physical_shift = pk.physical_shift;
+			source.physical_alt = pk.physical_alt;
+			source.cursor_dir = pk.cursor_dir;
+			PressKeySource(source);
 		}
 		break;
 	case SDL_KEYUP:
