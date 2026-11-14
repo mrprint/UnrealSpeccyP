@@ -366,9 +366,8 @@ private:
 	void DrawPlayerSection(int player_idx)
 	{
 		ImGui::PushID(player_idx);
-		char header[64];
-		snprintf(header, sizeof(header), Tr("gamepad.player_n"), player_idx + 1);
-		ImGui::SeparatorText(header);
+		const std::string header = TrFormat("gamepad.player_n", {std::to_string(player_idx + 1)});
+		ImGui::SeparatorText(header.c_str());
 
 		// Device combo: "None" + every currently connected SDL_GameController.
 		int selection = 0;

@@ -89,6 +89,7 @@ SDL_Window* window = nullptr;
 // of partially-initialized state can happen.
 class GLWindow {
 public:
+    GLWindow() = default;
     SDL_Window* window = nullptr;
 
     // graphics_inited tracks whether initGlew()/initGraphics()/xImGui::Init()
@@ -105,6 +106,12 @@ public:
     ~GLWindow() {
         Destroy();
     }
+
+    // Owns raw SDL handles: copying would destroy the window and GL context
+    // twice. The user-declared destructor already suppresses the implicit
+    // move operations, so this object is neither copyable nor movable.
+    GLWindow(const GLWindow&) = delete;
+    GLWindow& operator=(const GLWindow&) = delete;
 
     void Destroy() {
         if (!window) return;
@@ -693,12 +700,14 @@ static void ApplyFullScreen(bool enable)
 		g_field_rate_synced = true;
 		SDL_DisplayMode applied;
 		int display_index = SDL_GetWindowDisplayIndex(g_gl_window.window);
-		char msg[128];
 		if(display_index >= 0 && SDL_GetCurrentDisplayMode(display_index, &applied) == 0)
-			snprintf(msg, sizeof(msg), xImGui::Tr("status.fullscreen.sync_enabled"), applied.refresh_rate, EmulatedFieldRateHz());
+		{
+			const std::string msg = xImGui::TrFormat("status.fullscreen.sync_enabled",
+				{std::to_string(applied.refresh_rate), xImGui::FormatFixed(EmulatedFieldRateHz(), 2)});
+			xImGui::SetStatusText(msg.c_str());
+		}
 		else
-			snprintf(msg, sizeof(msg), "%s", xImGui::Tr("status.fullscreen.frame_sync_enabled"));
-		xImGui::SetStatusText(msg);
+			xImGui::SetStatusText(xImGui::Tr("status.fullscreen.frame_sync_enabled"));
 		return;
 	}
 
@@ -955,6 +964,13 @@ bool InitVideo()
 				SendMessage(hwnd, WM_SETICON, ICON_SMALL, (LPARAM)icon_small);
 		}
 	}
+	// ExtractIconExA() hands the caller two HICONs; WM_SETICON does not take
+	// ownership of them, so both must be destroyed after the send. Without
+	// this, every InitVideo() leaks a large and a small icon.
+	if(icon_big)
+		DestroyIcon(icon_big);
+	if(icon_small)
+		DestroyIcon(icon_small);
 #endif//_WINAPI
 
 	initGlew();

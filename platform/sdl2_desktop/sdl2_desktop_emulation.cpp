@@ -182,9 +182,9 @@ bool ApplyEmulationPreset()
 		// restarted - the same reset as Device -> Reset - and starts clean on the
 		// new timing. Not at the first apply: the machine is fresh then.
 		Handler()->OnAction(A_RESET);
-		char msg[160];
-		snprintf(msg, sizeof(msg), xImGui::Tr("status.emulation_preset"), EmulationPresetName(p), p.FieldRateHz());
-		xImGui::SetStatusText(msg);
+		const std::string msg = xImGui::TrFormat("status.emulation_preset",
+			{EmulationPresetName(p), xImGui::FormatFixed(p.FieldRateHz(), 2)});
+		xImGui::SetStatusText(msg.c_str());
 	}
 	return changed;
 }
@@ -205,13 +205,13 @@ const char* EmulationPresetName(const eEmulationPreset& p)
 
 void EmulationPresetDetails(const eEmulationPreset& p, char* buf, size_t buf_size)
 {
-	int n = snprintf(buf, buf_size, "%s\n", EmulationPresetName(p));
-	if(n < 0 || (size_t)n >= buf_size)
-		return;
-	n += snprintf(buf + n, buf_size - n, xImGui::Tr("options.emulation.preset_values"),
-		MHz(p.cpu_clock_hz).c_str(), p.FrameTacts(), p.lines_per_frame, p.line_tacts, p.FieldRateHz());
-	if(p.name == NULL && n > 0 && (size_t)n < buf_size)
-		snprintf(buf + n, buf_size - n, "\n%s", xImGui::Tr("options.emulation.preset.default_desc"));
+	std::string details = xImGui::TrFormat("options.emulation.preset_values",
+		{MHz(p.cpu_clock_hz), std::to_string(p.FrameTacts()),
+		std::to_string(p.lines_per_frame), std::to_string(p.line_tacts),
+		xImGui::FormatFixed(p.FieldRateHz(), 3)});
+	if(p.name == NULL)
+		details += "\n" + std::string(xImGui::Tr("options.emulation.preset.default_desc"));
+	xImGui::CopyToBuffer(buf, buf_size, details);
 }
 
 }//namespace xPlatform

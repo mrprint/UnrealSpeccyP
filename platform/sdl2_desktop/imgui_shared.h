@@ -21,8 +21,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
+#include <cctype>
 #include <cstddef>
 #include <cstring>
+#include <iomanip>
+#include <initializer_list>
+#include <sstream>
 #include <string>
 
 #include "sdl2_desktop_i18n.h"
@@ -66,6 +70,58 @@ using xI18n::Tr;
 inline std::string TrTitle(const char* id, const char* stable_id)
 {
 	return std::string(Tr(id)) + "###" + stable_id;
+}
+
+// Formats a translated template by replacing its conversion specifiers (%d,
+// %s, %.2f, ...) with the supplied strings, in order. Unlike snprintf() with
+// Tr() as the format string, a stray '%' in a translation cannot be read as a
+// conversion specifier: the translation is data, not a format string. Unknown
+// specifiers are left as-is and extra arguments are ignored.
+inline std::string TrFormat(const char* id, std::initializer_list<std::string> args)
+{
+	const std::string fmt = Tr(id);
+	const std::string* values = args.begin();
+	const size_t value_count = args.size();
+	std::string out;
+	out.reserve(fmt.size() + 32);
+	size_t next = 0;
+	for(size_t i = 0; i < fmt.size(); )
+	{
+		if(fmt[i] != '%')
+		{
+			out += fmt[i++];
+			continue;
+		}
+		if(i + 1 < fmt.size() && fmt[i + 1] == '%')
+		{
+			out += '%';
+			i += 2;
+			continue;
+		}
+		size_t j = i + 1;
+		while(j < fmt.size() && !std::isalpha((unsigned char)fmt[j]))
+			++j;
+		if(j >= fmt.size())
+		{
+			out += fmt[i++];
+			continue;
+		}
+		if(next < value_count)
+			out += values[next++];
+		else
+			out += fmt.substr(i, j - i + 1);
+		i = j + 1;
+	}
+	return out;
+}
+
+// Fixed-point rendering for the few translated fields whose placeholder has a
+// precision (e.g. "%.2f Hz" in a status message).
+inline std::string FormatFixed(double value, int precision)
+{
+	std::ostringstream os;
+	os << std::fixed << std::setprecision(precision) << value;
+	return os.str();
 }
 
 // --- tooltips ---
