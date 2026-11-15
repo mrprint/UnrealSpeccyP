@@ -390,10 +390,11 @@ static std::vector<SDL_Event> game_input_events;
 //  - the window has an active Kempston-mouse grab (sdl2_mouse.cpp,
 //    SDL_SetWindowGrab()) - unrelated to fullscreen;
 //  - fullscreen with nothing on screen for the cursor to point at: the menu
-//    bar and status bar aren't drawn while fullscreen (see EndFrame() in
-//    sdl2_desktop_imgui.cpp), and none of the floating windows (Options,
-//    About, file browser) can be newly opened without the menu bar to click
-//    them from - so once none of those already happen to be open (carried
+//    bar and the permanent status line aren't drawn while fullscreen - only
+//    the transient message text over the picture, which is nothing to point at
+//    (see EndFrame() in sdl2_desktop_imgui.cpp), and none of the floating
+//    windows (Options, About, file browser) can be newly opened without the menu bar
+//    to click them from - so once none of those already happen to be open (carried
 //    over from before the fullscreen toggle), there is genuinely nothing
 //    left to point at.
 // Visible otherwise - including fullscreen with a floating window still

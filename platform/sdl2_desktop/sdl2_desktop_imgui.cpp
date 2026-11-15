@@ -543,8 +543,22 @@ static void ApplyStyle(float dpi_scale, eSystemTheme theme)
 // sdl2_desktop_menu.cpp at startup.
 //
 // Its only state is the text buffer below - a distinct concern from
-// ImGuiBackend's lifecycle/DPI/font/theme state further down.
+// ImGuiBackend's lifecycle/DPI/font/theme state further down - plus the
+// timestamp of the last Set(), which the fullscreen variant (DrawToast())
+// needs and the persistent one does not.
+//
+// Two ways of showing the same text: as the permanent line in windowed mode,
+// and as a transient message in fullscreen, where the picture owns the whole
+// window and there is no room for a strip of its own.
 // ---------------------------------------------------------------------------
+
+// How long the transient variant keeps a message up, in milliseconds. It is
+// not switched on and off: it comes in, holds, and leaves, so that a message
+// posted by a hotkey does not blink out before it can be read.
+static constexpr Uint32 kToastFadeInMs  = 150;  // coming in
+static constexpr Uint32 kToastHoldMs    = 3000; // readable
+static constexpr Uint32 kToastFadeOutMs = 600;  // leaving
+static constexpr int    kToastOutline   = 1;    // glyph outline, in pixels - see DrawToast()
 
 class StatusBar
 {
@@ -552,6 +566,9 @@ public:
 	void Set(const char* text)
 	{
 		CopyToBuffer(m_text, sizeof(m_text), text);
+		m_shown_ms = SDL_GetTicks(); // when this message was posted: the toast's clock.
+			// Unsigned subtraction, so it stays correct across SDL_GetTicks()'s wrap
+			// at ~49 days - the same reason the theme check above uses it.
 	}
 
 	void Draw() const
@@ -571,8 +588,63 @@ public:
 		ImGui::PopStyleVar(2);
 	}
 
+	// Fullscreen variant of the same text: the message only, no window and no
+	// panel behind it. Drawn through the foreground draw list rather than with
+	// Begin() on purpose - a window there would be hoverable, and
+	// io.WantCaptureMouse would start claiming input that belongs to the
+	// emulator (see the comment on BeginFrame()); the persistent line is
+	// exempt only because nothing in it is interactive either, and in fullscreen
+	// there is no strip of its own to put it in anyway. Shown for
+	// kToastHoldMs after the last Set(), faded out, and gone - the picture is
+	// the whole window again after that.
+	void DrawToast() const
+	{
+		if(m_text[0] == '\0')
+			return;
+		const Uint32 age = SDL_GetTicks() - m_shown_ms;
+		if(age >= kToastFadeInMs + kToastHoldMs + kToastFadeOutMs)
+			return; // this message already had its turn; the next Set() starts a new one
+		float alpha = 1.0f;
+		if(age < kToastFadeInMs)
+			alpha = (float)age / (float)kToastFadeInMs;
+		else if(age >= kToastFadeInMs + kToastHoldMs)
+			alpha = 1.0f - (float)(age - kToastFadeInMs - kToastHoldMs) / (float)kToastFadeOutMs;
+		if(alpha <= 0.0f)
+			return;
+
+		ImDrawList* dl = ImGui::GetForegroundDrawList();
+		ImFont* font = ImGui::GetFont();
+		const float font_size = ImGui::GetFontSize(); // the size baked for the current scale, see LoadFont()
+		const ImVec2 pad = ImGui::GetStyle().WindowPadding; // the same insets Draw() pushes
+		const ImGuiViewport* vp = ImGui::GetMainViewport();
+		const float wrap = vp->WorkSize.x - pad.x * 2.0f;
+		// A wrapped message grows downward, so anchor it by the bottom of the whole
+		// block rather than by its first line - the same place the persistent line
+		// is, just over the picture instead of in a strip reserved for it.
+		const ImVec2 size = font->CalcTextSizeA(font_size, wrap, wrap, m_text);
+		const ImVec2 pos(vp->WorkPos.x + pad.x, vp->WorkPos.y + vp->WorkSize.y - pad.y - size.y);
+
+		ImColor text_col = ImGui::GetStyle().Colors[ImGuiCol_Text];
+		// Nothing is behind the text here, so the picture can be exactly its colour
+		// (light text over a white border, dark text over a black one): the outline
+		// is what carries the shape, and for that it has to be the opposite
+		// luminance to the text.
+		const float lum = 0.299f * text_col.Value.x + 0.587f * text_col.Value.y +
+			0.114f * text_col.Value.z; // ImGui's own RGB-to-luminance weights
+		const float o = lum > 0.5f ? 0.0f : 1.0f; // the other side of it, for the outline
+		ImColor outline(o, o, o, alpha);
+		text_col.Value.w *= alpha;
+
+		for(int y = -kToastOutline; y <= kToastOutline; ++y)
+			for(int x = -kToastOutline; x <= kToastOutline; ++x)
+				if(x != 0 || y != 0) // around the glyphs, never on them
+					dl->AddText(font, font_size, ImVec2(pos.x + x, pos.y + y), outline, m_text, nullptr, wrap);
+		dl->AddText(font, font_size, pos, text_col, m_text, nullptr, wrap);
+	}
+
 private:
 	char m_text[256] = "";
+	Uint32 m_shown_ms = 0; // when the last message was posted; only the toast variant reads it
 };
 
 static StatusBar g_status_bar;
@@ -854,11 +926,12 @@ void ImGuiBackend::BeginFrame()
 
 void ImGuiBackend::EndFrame()
 {
-	// While fullscreen, don't draw the menu bar and status bar at all
-	// (rather than leaving them floating over the game image). Already-open
-	// floating windows (Options, file browser, About) are left alone either
-	// way - a fullscreen toggle happening while one is open shouldn't make
-	// it unreachable.
+	// While fullscreen, don't draw the menu bar and the permanent status line
+	// at all (rather than leaving them floating over the game image). What the
+	// fullscreen mode still gets is the message itself, transiently - see
+	// StatusBar::DrawToast(). Already-open floating windows (Options, file
+	// browser, About) are left alone either way - a fullscreen toggle happening
+	// while one is open shouldn't make it unreachable.
 	bool fullscreen = false;
 	{
 		xOptions::eOption<bool>* op = xOptions::eOption<bool>::Find("full screen");
@@ -870,6 +943,10 @@ void ImGuiBackend::EndFrame()
 		DrawMenuBar();
 		g_status_bar.Draw();
 	}
+	else
+		g_status_bar.DrawToast(); // nothing here to hover or click, so the cursor logic in
+			// BeginFrame() and UpdateCursorVisibility() in sdl2_desktop.cpp is unaffected:
+			// fullscreen keeps hiding the pointer, and the message is not something to point at
 	DrawMenuDialogs();
 	DrawOptionsDialog();
 

@@ -192,7 +192,8 @@ void OptionSliderInt(const char* option_name, const char* label, int lo, int hi)
 // --- persistent status bar (sdl2_desktop_imgui.cpp) ---
 // One line of text, always visible at the bottom, replaced (not
 // queued/stacked) by the next call. Also where platform/gl/draw.cpp's
-// LightweightShadersMessage() posts to.
+// LightweightShadersMessage() posts to. In fullscreen the same text is shown
+// transiently, as a message over the picture rather than as the line.
 void SetStatusText(const char* text);
 
 // --- menu bar + About window + window-size/quick-save state (sdl2_desktop_menu.cpp) ---
