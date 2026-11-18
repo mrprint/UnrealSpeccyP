@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Celá obrazovka</string>
 	<string id="tip.menu.view.full_screen">Prepnúť celú obrazovku</string>
 	<string id="menu.view.prefer_pal_refresh">Natívna obnovovacia frekvencia</string>
-	<string id="tip.menu.view.prefer_pal_refresh">V režime celej obrazovky prepne zobrazenie na režim blízky emulovanej snímkovej frekvencii</string>
+	<string id="tip.menu.view.prefer_pal_refresh">V režime celej obrazovky prepne zobrazenie na režim blízky emulovanej snímkovej frekvencii.
+Ak sa režim skutočne zmení, obrazovka na niekoľko sekúnd stmavne, kým sa displej znova synchronizuje.</string>
 	<string id="menu.device">Zariadenie</string>
 	<string id="menu.device.start_stop_tape">Páska</string>
 	<string id="tip.menu.device.start_stop_tape">Spustiť alebo zastaviť pásku</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Riadky CRT</string>
 	<string id="tip.options.video.scanlines">Simulovať riadky CRT</string>
 	<string id="options.video.prefer_pal_refresh">Natívna obnovovacia frekvencia</string>
-	<string id="tip.options.video.prefer_pal_refresh">V režime celej obrazovky prepne zobrazenie na režim blízky emulovanej snímkovej frekvencii</string>
+	<string id="tip.options.video.prefer_pal_refresh">V režime celej obrazovky prepne zobrazenie na režim blízky emulovanej snímkovej frekvencii.
+Ak sa režim skutočne zmení, obrazovka na niekoľko sekúnd stmavne, kým sa displej znova synchronizuje.</string>
 	<string id="options.video.crt_mask_scale">Mierka masky CRT</string>
 	<string id="tip.options.video.crt_mask_scale">Šírka stĺpcov simulovanej masky tienidla CRT; 0 vypne masku</string>
 	<string id="options.video.pal_effects_header">Efekty PAL</string>

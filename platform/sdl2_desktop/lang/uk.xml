@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Повноекранний режим</string>
 	<string id="tip.menu.view.full_screen">Перемкнути повноекранний режим</string>
 	<string id="menu.view.prefer_pal_refresh">Рідна частота оновлення</string>
-	<string id="tip.menu.view.prefer_pal_refresh">У повноекранному режимі перемикає дисплей на частоту, близьку до частоти емульованого кадру</string>
+	<string id="tip.menu.view.prefer_pal_refresh">У повноекранному режимі перемикає дисплей на частоту, близьку до частоти емульованого кадру.
+Якщо режим справді змінюється, екран гасне на кілька секунд, поки дисплей перебудовується.</string>
 	<string id="menu.device">Пристрій</string>
 	<string id="menu.device.start_stop_tape">Стрічка</string>
 	<string id="tip.menu.device.start_stop_tape">Запустити або зупинити стрічку</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Рядки ЕПТ</string>
 	<string id="tip.options.video.scanlines">Імітувати рядки ЕПТ</string>
 	<string id="options.video.prefer_pal_refresh">Рідна частота оновлення</string>
-	<string id="tip.options.video.prefer_pal_refresh">У повноекранному режимі перемикає дисплей на частоту, близьку до частоти емульованого кадру</string>
+	<string id="tip.options.video.prefer_pal_refresh">У повноекранному режимі перемикає дисплей на частоту, близьку до частоти емульованого кадру.
+Якщо режим справді змінюється, екран гасне на кілька секунд, поки дисплей перебудовується.</string>
 	<string id="options.video.crt_mask_scale">Масштаб маски ЕПТ</string>
 	<string id="tip.options.video.crt_mask_scale">Ширина стовпців імітованої маски люмінофору ЕПТ; 0 вимикає маску</string>
 	<string id="options.video.pal_effects_header">Ефекти PAL</string>

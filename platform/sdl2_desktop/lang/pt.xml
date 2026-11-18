@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Ecrã completo</string>
 	<string id="tip.menu.view.full_screen">Alternar ecrã completo</string>
 	<string id="menu.view.prefer_pal_refresh">Taxa de atualização nativa</string>
-	<string id="tip.menu.view.prefer_pal_refresh">Em ecrã completo, muda o ecrã para um modo próximo da taxa de campo emulada</string>
+	<string id="tip.menu.view.prefer_pal_refresh">Em ecrã completo, muda o ecrã para um modo próximo da taxa de campo emulada.
+Se o modo muda mesmo, o ecrã fica preto uns segundos até o painel se ressincronizar.</string>
 	<string id="menu.device">Dispositivo</string>
 	<string id="menu.device.start_stop_tape">Fita</string>
 	<string id="tip.menu.device.start_stop_tape">Iniciar ou parar a fita</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Linhas CRT</string>
 	<string id="tip.options.video.scanlines">Simular linhas CRT</string>
 	<string id="options.video.prefer_pal_refresh">Taxa de atualização nativa</string>
-	<string id="tip.options.video.prefer_pal_refresh">Em ecrã completo, muda o ecrã para um modo próximo da taxa de campo emulada</string>
+	<string id="tip.options.video.prefer_pal_refresh">Em ecrã completo, muda o ecrã para um modo próximo da taxa de campo emulada.
+Se o modo muda mesmo, o ecrã fica preto uns segundos até o painel se ressincronizar.</string>
 	<string id="options.video.crt_mask_scale">Escala da máscara CRT</string>
 	<string id="tip.options.video.crt_mask_scale">Largura das colunas da máscara de fósforo CRT simulada; 0 desativa a máscara</string>
 	<string id="options.video.pal_effects_header">Efeitos PAL</string>

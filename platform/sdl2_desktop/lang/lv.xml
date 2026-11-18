@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Pilnekrāns</string>
 	<string id="tip.menu.view.full_screen">Pārslēgt pilnekrāna režīmu</string>
 	<string id="menu.view.prefer_pal_refresh">Dzimtā atsvaidzes frekvence</string>
-	<string id="tip.menu.view.prefer_pal_refresh">Pilnekrānā pārslēdz displeju uz režīmu, kas tuvs emulētajai kadru frekvencei</string>
+	<string id="tip.menu.view.prefer_pal_refresh">Pilnekrānā pārslēdz displeju uz režīmu, kas tuvs emulētajai kadru frekvencei.
+Ja režīms tiešām mainās, ekrāns uz pāris sekundēm paliek melns, kamēr displejs no jauna sinhronizējas.</string>
 	<string id="menu.device">Ierīce</string>
 	<string id="menu.device.start_stop_tape">Lente</string>
 	<string id="tip.menu.device.start_stop_tape">Palaist vai apturēt lenti</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT līnijas</string>
 	<string id="tip.options.video.scanlines">Imitēt CRT līnijas</string>
 	<string id="options.video.prefer_pal_refresh">Dzimtā atsvaidzes frekvence</string>
-	<string id="tip.options.video.prefer_pal_refresh">Pilnekrānā pārslēdz displeju uz režīmu, kas tuvs emulētajai kadru frekvencei</string>
+	<string id="tip.options.video.prefer_pal_refresh">Pilnekrānā pārslēdz displeju uz režīmu, kas tuvs emulētajai kadru frekvencei.
+Ja režīms tiešām mainās, ekrāns uz pāris sekundēm paliek melns, kamēr displejs no jauna sinhronizējas.</string>
 	<string id="options.video.crt_mask_scale">CRT maskas mērogs</string>
 	<string id="tip.options.video.crt_mask_scale">Imitētās CRT fosfora maskas kolonnu platums; 0 atspējo masku</string>
 	<string id="options.video.pal_effects_header">PAL efekti</string>

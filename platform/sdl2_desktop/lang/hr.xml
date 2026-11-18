@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Puni zaslon</string>
 	<string id="tip.menu.view.full_screen">Uključi/isključi puni zaslon</string>
 	<string id="menu.view.prefer_pal_refresh">Izvorno osvježavanje</string>
-	<string id="tip.menu.view.prefer_pal_refresh">U punom zaslonu prebacuje prikaz na način blizak emuliranoj frekvenciji polja</string>
+	<string id="tip.menu.view.prefer_pal_refresh">U punom zaslonu prebacuje prikaz na način blizak emuliranoj frekvenciji polja.
+Ako se način stvarno promijeni, zaslon na nekoliko sekundi potamni dok se prikaz ponovno uskladi.</string>
 	<string id="menu.device">Uređaj</string>
 	<string id="menu.device.start_stop_tape">Traka</string>
 	<string id="tip.menu.device.start_stop_tape">Pokreni ili zaustavi traku</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT linije</string>
 	<string id="tip.options.video.scanlines">Simuliraj CRT linije</string>
 	<string id="options.video.prefer_pal_refresh">Izvorno osvježavanje</string>
-	<string id="tip.options.video.prefer_pal_refresh">U punom zaslonu prebacuje prikaz na način blizak emuliranoj frekvenciji polja</string>
+	<string id="tip.options.video.prefer_pal_refresh">U punom zaslonu prebacuje prikaz na način blizak emuliranoj frekvenciji polja.
+Ako se način stvarno promijeni, zaslon na nekoliko sekundi potamni dok se prikaz ponovno uskladi.</string>
 	<string id="options.video.crt_mask_scale">Skala CRT maske</string>
 	<string id="tip.options.video.crt_mask_scale">Širina stupaca simulirane CRT fosforne maske; 0 onemogućuje masku</string>
 	<string id="options.video.pal_effects_header">PAL efekti</string>

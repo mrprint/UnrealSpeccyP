@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Pantalla completa</string>
 	<string id="tip.menu.view.full_screen">Alternar pantalla completa</string>
 	<string id="menu.view.prefer_pal_refresh">Frecuencia nativa</string>
-	<string id="tip.menu.view.prefer_pal_refresh">En pantalla completa, cambia la pantalla a un modo cercano a la frecuencia de campo emulada</string>
+	<string id="tip.menu.view.prefer_pal_refresh">En pantalla completa, cambia la pantalla a un modo cercano a la frecuencia de campo emulada.
+Si el modo cambia de verdad, la pantalla se queda negra unos segundos hasta que el panel se resincroniza.</string>
 	<string id="menu.device">Dispositivo</string>
 	<string id="menu.device.start_stop_tape">Cinta</string>
 	<string id="tip.menu.device.start_stop_tape">Iniciar o detener la cinta</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Líneas CRT</string>
 	<string id="tip.options.video.scanlines">Simular líneas CRT</string>
 	<string id="options.video.prefer_pal_refresh">Frecuencia nativa</string>
-	<string id="tip.options.video.prefer_pal_refresh">En pantalla completa, cambia la pantalla a un modo cercano a la frecuencia de campo emulada</string>
+	<string id="tip.options.video.prefer_pal_refresh">En pantalla completa, cambia la pantalla a un modo cercano a la frecuencia de campo emulada.
+Si el modo cambia de verdad, la pantalla se queda negra unos segundos hasta que el panel se resincroniza.</string>
 	<string id="options.video.crt_mask_scale">Escala de máscara CRT</string>
 	<string id="tip.options.video.crt_mask_scale">Ancho de las columnas de la máscara de fósforo CRT simulada; 0 desactiva la máscara</string>
 	<string id="options.video.pal_effects_header">Efectos PAL</string>

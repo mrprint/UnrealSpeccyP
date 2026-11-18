@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Pełny ekran</string>
 	<string id="tip.menu.view.full_screen">Przełącz pełny ekran</string>
 	<string id="menu.view.prefer_pal_refresh">Natywne odświeżanie</string>
-	<string id="tip.menu.view.prefer_pal_refresh">W pełnym ekranie przełącza wyświetlacz na tryb zbliżony do emulowanej częstotliwości pola</string>
+	<string id="tip.menu.view.prefer_pal_refresh">W pełnym ekranie przełącza wyświetlacz na tryb zbliżony do emulowanej częstotliwości pola.
+Jeśli tryb faktycznie się zmienia, ekran gaśnie na kilka sekund, zanim wyświetlacz synchronizuje się od nowa.</string>
 	<string id="menu.device">Urządzenie</string>
 	<string id="menu.device.start_stop_tape">Taśma</string>
 	<string id="tip.menu.device.start_stop_tape">Uruchom lub zatrzymaj taśmę</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Linie CRT</string>
 	<string id="tip.options.video.scanlines">Symuluj linie CRT</string>
 	<string id="options.video.prefer_pal_refresh">Natywne odświeżanie</string>
-	<string id="tip.options.video.prefer_pal_refresh">W pełnym ekranie przełącza wyświetlacz na tryb zbliżony do emulowanej częstotliwości pola</string>
+	<string id="tip.options.video.prefer_pal_refresh">W pełnym ekranie przełącza wyświetlacz na tryb zbliżony do emulowanej częstotliwości pola.
+Jeśli tryb faktycznie się zmienia, ekran gaśnie na kilka sekund, zanim wyświetlacz synchronizuje się od nowa.</string>
 	<string id="options.video.crt_mask_scale">Skala maski CRT</string>
 	<string id="tip.options.video.crt_mask_scale">Szerokość kolumn symulowanej maski fosforowej CRT; 0 wyłącza maskę</string>
 	<string id="options.video.pal_effects_header">Efekty PAL</string>

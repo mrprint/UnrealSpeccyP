@@ -43,7 +43,8 @@
 	<string id="menu.view.full_screen">Полноэкранный режим</string>
 	<string id="tip.menu.view.full_screen">Переключить полноэкранный режим</string>
 	<string id="menu.view.prefer_pal_refresh">Родная частота обновления</string>
-	<string id="tip.menu.view.prefer_pal_refresh">В полноэкранном режиме переключить дисплей на частоту, близкую к частоте эмулируемого кадра</string>
+	<string id="tip.menu.view.prefer_pal_refresh">В полноэкранном режиме переключить дисплей на частоту, близкую к частоте эмулируемого кадра.
+Если режим действительно меняется, экран гаснет на несколько секунд, пока дисплей перестраивается.</string>
 
 	<string id="menu.device">Устройство</string>
 	<string id="menu.device.start_stop_tape">Лента</string>
@@ -150,7 +151,8 @@
 	<string id="options.video.scanlines">Строки ЭЛТ</string>
 	<string id="tip.options.video.scanlines">Имитировать строки ЭЛТ</string>
 	<string id="options.video.prefer_pal_refresh">Родная частота обновления</string>
-	<string id="tip.options.video.prefer_pal_refresh">В полноэкранном режиме переключить дисплей на частоту, близкую к частоте эмулируемого кадра</string>
+	<string id="tip.options.video.prefer_pal_refresh">В полноэкранном режиме переключить дисплей на частоту, близкую к частоте эмулируемого кадра.
+Если режим действительно меняется, экран гаснет на несколько секунд, пока дисплей перестраивается.</string>
 	<string id="options.video.crt_mask_scale">Масштаб маски ЭЛТ</string>
 	<string id="tip.options.video.crt_mask_scale">Ширина столбцов имитируемой маски люминофора ЭЛТ; 0 отключает маску</string>
 	<string id="options.video.pal_effects_header">PAL-эффекты</string>

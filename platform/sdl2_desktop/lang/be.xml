@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Поўнаэкранны рэжым</string>
 	<string id="tip.menu.view.full_screen">Пераключыць поўнаэкранны рэжым</string>
 	<string id="menu.view.prefer_pal_refresh">Родная частата абнаўлення</string>
-	<string id="tip.menu.view.prefer_pal_refresh">У поўнаэкранным рэжыме пераключыць дысплей на частату, блізкую да частаты эмуляванага кадра</string>
+	<string id="tip.menu.view.prefer_pal_refresh">У поўнаэкранным рэжыме пераключыць дысплей на частату, блізкую да частаты эмуляванага кадра.
+Калі рэжым сапраўды мяняецца, экран гасне на некалькі секунд, пакуль дысплей перабудоўваецца.</string>
 	<string id="menu.device">Прылада</string>
 	<string id="menu.device.start_stop_tape">Стужка</string>
 	<string id="tip.menu.device.start_stop_tape">Запусціць або спыніць стужку</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Радкі ЭПТ</string>
 	<string id="tip.options.video.scanlines">Імітаваць радкі ЭПТ</string>
 	<string id="options.video.prefer_pal_refresh">Родная частата абнаўлення</string>
-	<string id="tip.options.video.prefer_pal_refresh">У поўнаэкранным рэжыме пераключыць дысплей на частату, блізкую да частаты эмуляванага кадра</string>
+	<string id="tip.options.video.prefer_pal_refresh">У поўнаэкранным рэжыме пераключыць дысплей на частату, блізкую да частаты эмуляванага кадра.
+Калі рэжым сапраўды мяняецца, экран гасне на некалькі секунд, пакуль дысплей перабудоўваецца.</string>
 	<string id="options.video.crt_mask_scale">Маштаб маскі ЭПТ</string>
 	<string id="tip.options.video.crt_mask_scale">Шырыня слупкоў імітаванай маскі люмінафору ЭПТ; 0 адключае маску</string>
 	<string id="options.video.pal_effects_header">PAL-эфекты</string>

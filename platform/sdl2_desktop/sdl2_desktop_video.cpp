@@ -595,12 +595,32 @@ static bool FindBestFieldRateDisplayMode(int display_index, SDL_DisplayMode* out
 	return found;
 }
 
+// Roughly how many seconds the panel stays black when a display mode is
+// actually applied. It is an estimate rather than a measurement: SDL's
+// fullscreen call returns before the panel has re-synced, and SDL has no "the
+// display came back" event to wait for, so there is nothing to time here. A
+// typical panel/driver pair takes 1-4 s for a modeset, so ~3 s is the middle of
+// that. The point of knowing it is the status message: a message posted at the
+// modeset would have spent its whole window on a black screen and be gone
+// before the picture returns, so this is taken off the time the message counts
+// as already displayed (see xImGui::SubtractStatusMessageShownTime()) and left
+// for after the picture is there again.
+static constexpr unsigned int kModesetBlackoutMs = 3000;
+
 // Tries to enter *exclusive* fullscreen (SDL_WINDOW_FULLSCREEN, not
 // _DESKTOP - only the exclusive mode actually lets SDL change the display's
 // refresh rate at all) at the mode FindBestFieldRateDisplayMode() finds, if
 // any.
-static bool TryEnableFieldRateSyncFullscreen()
+//
+// `mode_changed` reports whether a mode *other than the one already running*
+// was actually applied, which is what costs the black screen above:
+// FindBestFieldRateDisplayMode() never returns a mode equal to the one already
+// running, so in practice it is true whenever a mode is found. It is checked
+// explicitly because the caller needs the distinction - a candidate that was
+// already in effect means no modeset, so no blackout to compensate for.
+static bool TryEnableFieldRateSyncFullscreen(bool& mode_changed)
 {
+	mode_changed = false;
 	int display_index = SDL_GetWindowDisplayIndex(g_gl_window.window);
 	if(display_index < 0)
 		return false;
@@ -609,10 +629,19 @@ static bool TryEnableFieldRateSyncFullscreen()
 	if(!FindBestFieldRateDisplayMode(display_index, &mode))
 		return false;
 
+	// What the panel is running at right now, before anything is applied.
+	SDL_DisplayMode before;
+	const bool differs = (SDL_GetCurrentDisplayMode(display_index, &before) == 0)
+		&& (before.w != mode.w || before.h != mode.h || before.refresh_rate != mode.refresh_rate);
+
 	if(SDL_SetWindowDisplayMode(g_gl_window.window, &mode) != 0)
 		return false;
 	if(SDL_SetWindowFullscreen(g_gl_window.window, SDL_WINDOW_FULLSCREEN) != 0)
 		return false;
+
+	// From here on the panel really did change mode, so the black screen is
+	// already happening regardless of whether the change verifies.
+	mode_changed = differs;
 
 	// Verify what actually got applied rather than trusting the return codes
 	// alone: some backends (Wayland in particular - SDL2 has no real
@@ -695,7 +724,8 @@ static void ApplyFullScreen(bool enable)
 		return;
 	}
 
-	if(TryEnableFieldRateSyncFullscreen())
+	bool mode_changed = false;
+	if(TryEnableFieldRateSyncFullscreen(mode_changed))
 	{
 		g_field_rate_synced = true;
 		SDL_DisplayMode applied;
@@ -708,17 +738,29 @@ static void ApplyFullScreen(bool enable)
 		}
 		else
 			xImGui::SetStatusText(xImGui::Tr("status.fullscreen.frame_sync_enabled"));
-		return;
+	}
+	else
+	{
+		// No display mode here beats the desktop's own current rate, or the
+		// platform doesn't support exclusive fullscreen mode-setting at all
+		// (e.g. Wayland) - fall back to plain borderless fullscreen at the
+		// desktop's own refresh rate; frame/interrupt cadence then simply
+		// follows whatever rate the desktop itself runs at.
+		SDL_SetWindowFullscreen(g_gl_window.window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+		g_field_rate_synced = false;
+		xImGui::SetStatusText(xImGui::Tr("status.fullscreen.no_better_rate"));
 	}
 
-	// No display mode here beats the desktop's own current rate, or the
-	// platform doesn't support exclusive fullscreen mode-setting at all
-	// (e.g. Wayland) - fall back to plain borderless fullscreen at the
-	// desktop's own refresh rate; frame/interrupt cadence then simply
-	// follows whatever rate the desktop itself runs at.
-	SDL_SetWindowFullscreen(g_gl_window.window, SDL_WINDOW_FULLSCREEN_DESKTOP);
-	g_field_rate_synced = false;
-	xImGui::SetStatusText(xImGui::Tr("status.fullscreen.no_better_rate"));
+	// The message above was posted while the panel was still black, and its
+	// window has been counting down through that time - so without this the
+	// person would read nothing but a blank screen, and by the time the picture
+	// comes back the message is already gone. Taking the estimated blackout off
+	// the time it counts as already displayed leaves that message (and any
+	// message posted later) its window for after the picture is there again.
+	// Only for a mode that was actually applied: borderless fullscreen, and a
+	// candidate already in effect, never black the screen.
+	if(mode_changed)
+		xImGui::SubtractStatusMessageShownTime(kModesetBlackoutMs);
 }
 
 // A new emulation preset moves the rate the display mode is picked for. Only

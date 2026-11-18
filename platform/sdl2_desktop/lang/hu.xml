@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Teljes képernyő</string>
 	<string id="tip.menu.view.full_screen">Teljes képernyő be- és kikapcsolása</string>
 	<string id="menu.view.prefer_pal_refresh">Natív frissítés</string>
-	<string id="tip.menu.view.prefer_pal_refresh">Teljes képernyőn a kijelzőt az emulált képfrissítéshez közeli módra váltja</string>
+	<string id="tip.menu.view.prefer_pal_refresh">Teljes képernyőn a kijelzőt az emulált képfrissítéshez közeli módra váltja.
+Ha valóban mód vált, a képernyő néhány másodpercre elsötétül, amíg a kijelző újra sincronizálódik.</string>
 	<string id="menu.device">Eszköz</string>
 	<string id="menu.device.start_stop_tape">Szalag</string>
 	<string id="tip.menu.device.start_stop_tape">Szalag indítása vagy leállítása</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT sorok</string>
 	<string id="tip.options.video.scanlines">CRT sorok szimulálása</string>
 	<string id="options.video.prefer_pal_refresh">Natív frissítés</string>
-	<string id="tip.options.video.prefer_pal_refresh">Teljes képernyőn a kijelzőt az emulált képfrissítéshez közeli módra váltja</string>
+	<string id="tip.options.video.prefer_pal_refresh">Teljes képernyőn a kijelzőt az emulált képfrissítéshez közeli módra váltja.
+Ha valóban mód vált, a képernyő néhány másodpercre elsötétül, amíg a kijelző újra sincronizálódik.</string>
 	<string id="options.video.crt_mask_scale">CRT maszk méret</string>
 	<string id="tip.options.video.crt_mask_scale">A szimulált CRT foszformaszk oszlopainak szélessége; a 0 kikapcsolja a maszkot</string>
 	<string id="options.video.pal_effects_header">PAL effektek</string>

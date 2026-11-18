@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Vollbild</string>
 	<string id="tip.menu.view.full_screen">Vollbild umschalten</string>
 	<string id="menu.view.prefer_pal_refresh">Native Bildwiederholrate</string>
-	<string id="tip.menu.view.prefer_pal_refresh">Wechselt im Vollbild zu einem Modus nahe der emulierten Bildwiederholrate</string>
+	<string id="tip.menu.view.prefer_pal_refresh">Wechselt im Vollbild zu einem Modus nahe der emulierten Bildwiederholrate.
+Wenn der Modus tatsächlich wechselt, wird der Bildschirm für einige Sekunden schwarz, während sich das Panel neu synchronisiert.</string>
 	<string id="menu.device">Gerät</string>
 	<string id="menu.device.start_stop_tape">Band</string>
 	<string id="tip.menu.device.start_stop_tape">Band starten oder stoppen</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT-Zeilen</string>
 	<string id="tip.options.video.scanlines">Simuliert CRT-Zeilen</string>
 	<string id="options.video.prefer_pal_refresh">Native Bildwiederholrate</string>
-	<string id="tip.options.video.prefer_pal_refresh">Wechselt im Vollbild zu einem Modus nahe der emulierten Bildwiederholrate</string>
+	<string id="tip.options.video.prefer_pal_refresh">Wechselt im Vollbild zu einem Modus nahe der emulierten Bildwiederholrate.
+Wenn der Modus tatsächlich wechselt, wird der Bildschirm für einige Sekunden schwarz, während sich das Panel neu synchronisiert.</string>
 	<string id="options.video.crt_mask_scale">CRT-Maskengröße</string>
 	<string id="tip.options.video.crt_mask_scale">Breite der simulierten CRT-Phosphormaskenspalten; 0 deaktiviert die Maske</string>
 	<string id="options.video.pal_effects_header">PAL-Effekte</string>

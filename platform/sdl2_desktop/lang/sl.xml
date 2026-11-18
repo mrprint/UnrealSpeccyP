@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Celozaslonski način</string>
 	<string id="tip.menu.view.full_screen">Preklopi celozaslonski način</string>
 	<string id="menu.view.prefer_pal_refresh">Izvorno osveževanje</string>
-	<string id="tip.menu.view.prefer_pal_refresh">V celozaslonskem načinu preklopi prikaz na način, blizu emulirani frekvenci polja</string>
+	<string id="tip.menu.view.prefer_pal_refresh">V celozaslonskem načinu preklopi prikaz na način, blizu emulirani frekvenci polja.
+Če se način res spremení, zaslon za nekaj sekund zatemni, medtem ko se prikaz ponovno uskladi.</string>
 	<string id="menu.device">Naprava</string>
 	<string id="menu.device.start_stop_tape">Trak</string>
 	<string id="tip.menu.device.start_stop_tape">Zaženi ali ustavi trak</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT vrstice</string>
 	<string id="tip.options.video.scanlines">Simuliraj CRT vrstice</string>
 	<string id="options.video.prefer_pal_refresh">Izvorno osveževanje</string>
-	<string id="tip.options.video.prefer_pal_refresh">V celozaslonskem načinu preklopi prikaz na način, blizu emulirani frekvenci polja</string>
+	<string id="tip.options.video.prefer_pal_refresh">V celozaslonskem načinu preklopi prikaz na način, blizu emulirani frekvenci polja.
+Če se način res spremení, zaslon za nekaj sekund zatemni, medtem ko se prikaz ponovno uskladi.</string>
 	<string id="options.video.crt_mask_scale">Merilo CRT maske</string>
 	<string id="tip.options.video.crt_mask_scale">Širina stolpcev simulirane CRT fosforne maske; 0 onemogoči masko</string>
 	<string id="options.video.pal_effects_header">Učinki PAL</string>

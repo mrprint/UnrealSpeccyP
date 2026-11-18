@@ -195,6 +195,13 @@ void OptionSliderInt(const char* option_name, const char* label, int lo, int hi)
 // LightweightShadersMessage() posts to. In fullscreen the same text is shown
 // transiently, as a message over the picture rather than as the line.
 void SetStatusText(const char* text);
+// Takes `ms` off the time the transient (fullscreen) message counts as already
+// displayed, so that what is left of its window is left for after the picture
+// comes back - see StatusBar() in sdl2_desktop_imgui.cpp and the call site in
+// sdl2_desktop_video.cpp's ApplyFullScreen(), which uses this for the seconds a
+// display-mode change keeps the panel black. Only the transient variant has a
+// clock, so in windowed mode this changes nothing.
+void SubtractStatusMessageShownTime(unsigned int ms);
 
 // --- menu bar + About window + window-size/quick-save state (sdl2_desktop_menu.cpp) ---
 void InitMenu(); // call once after Init(), sets the "Ready..." status text

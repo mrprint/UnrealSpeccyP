@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Täisekraan</string>
 	<string id="tip.menu.view.full_screen">Lülita täisekraan sisse/välja</string>
 	<string id="menu.view.prefer_pal_refresh">Natiivne värskendussagedus</string>
-	<string id="tip.menu.view.prefer_pal_refresh">Täisekraanil lülitab kuva emuleeritud kaadrisagedusele lähedasele režiimile</string>
+	<string id="tip.menu.view.prefer_pal_refresh">Täisekraanil lülitab kuva emuleeritud kaadrisagedusele lähedasele režiimile.
+Kui režiim tõeliselt muutub, tumeneb ekraan mõneks sekundiks, kuni kuvar uuesti sünkroniseerub.</string>
 	<string id="menu.device">Seade</string>
 	<string id="menu.device.start_stop_tape">Lint</string>
 	<string id="tip.menu.device.start_stop_tape">Käivita või peata lint</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT jooned</string>
 	<string id="tip.options.video.scanlines">Simuleeri CRT jooni</string>
 	<string id="options.video.prefer_pal_refresh">Natiivne värskendussagedus</string>
-	<string id="tip.options.video.prefer_pal_refresh">Täisekraanil lülitab kuva emuleeritud kaadrisagedusele lähedasele režiimile</string>
+	<string id="tip.options.video.prefer_pal_refresh">Täisekraanil lülitab kuva emuleeritud kaadrisagedusele lähedasele režiimile.
+Kui režiim tõeliselt muutub, tumeneb ekraan mõneks sekundiks, kuni kuvar uuesti sünkroniseerub.</string>
 	<string id="options.video.crt_mask_scale">CRT maski suurus</string>
 	<string id="tip.options.video.crt_mask_scale">Simuleeritud CRT fosforimaski veergude laius; 0 lülitab maski välja</string>
 	<string id="options.video.pal_effects_header">PAL-efektid</string>

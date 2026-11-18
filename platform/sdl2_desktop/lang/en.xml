@@ -46,7 +46,8 @@
 	<string id="menu.view.full_screen">Full screen</string>
 	<string id="tip.menu.view.full_screen">Toggle fullscreen</string>
 	<string id="menu.view.prefer_pal_refresh">Native refresh</string>
-	<string id="tip.menu.view.prefer_pal_refresh">In fullscreen, switch the display to a mode close to the emulated field rate</string>
+	<string id="tip.menu.view.prefer_pal_refresh">In fullscreen, switch the display to a mode close to the emulated field rate.
+When it actually changes the mode, the screen goes black for a few seconds while the panel re-syncs.</string>
 
 	<string id="menu.device">Device</string>
 	<string id="menu.device.start_stop_tape">Tape</string>
@@ -155,7 +156,8 @@
 	<string id="options.video.scanlines">CRT scanlines</string>
 	<string id="tip.options.video.scanlines">Simulate CRT scanlines</string>
 	<string id="options.video.prefer_pal_refresh">Native refresh</string>
-	<string id="tip.options.video.prefer_pal_refresh">In fullscreen, switch the display to a mode close to the emulated field rate</string>
+	<string id="tip.options.video.prefer_pal_refresh">In fullscreen, switch the display to a mode close to the emulated field rate.
+When it actually changes the mode, the screen goes black for a few seconds while the panel re-syncs.</string>
 	<string id="options.video.crt_mask_scale">CRT Mask Scale</string>
 	<string id="tip.options.video.crt_mask_scale">Width of the simulated CRT phosphor mask columns; 0 disables the mask</string>
 	<string id="options.video.pal_effects_header">PAL Effects</string>

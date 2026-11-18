@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Celá obrazovka</string>
 	<string id="tip.menu.view.full_screen">Přepnout celou obrazovku</string>
 	<string id="menu.view.prefer_pal_refresh">Nativní obnovovací frekvence</string>
-	<string id="tip.menu.view.prefer_pal_refresh">V režimu celé obrazovky přepne zobrazení na režim blízký emulované snímkové frekvenci</string>
+	<string id="tip.menu.view.prefer_pal_refresh">V režimu celé obrazovky přepne zobrazení na režim blízký emulované snímkové frekvenci.
+Když se režim skutečně změní, obrazovka na několik sekund zčerná, než se displej přesynchronizuje.</string>
 	<string id="menu.device">Zařízení</string>
 	<string id="menu.device.start_stop_tape">Páska</string>
 	<string id="tip.menu.device.start_stop_tape">Spustit nebo zastavit pásku</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Řádky CRT</string>
 	<string id="tip.options.video.scanlines">Simulovat řádky CRT</string>
 	<string id="options.video.prefer_pal_refresh">Nativní obnovovací frekvence</string>
-	<string id="tip.options.video.prefer_pal_refresh">V režimu celé obrazovky přepne zobrazení na režim blízký emulované snímkové frekvenci</string>
+	<string id="tip.options.video.prefer_pal_refresh">V režimu celé obrazovky přepne zobrazení na režim blízký emulované snímkové frekvenci.
+Když se režim skutečně změní, obrazovka na několik sekund zčerná, než se displej přesynchronizuje.</string>
 	<string id="options.video.crt_mask_scale">Měřítko masky CRT</string>
 	<string id="tip.options.video.crt_mask_scale">Šířka sloupců simulované masky stínové clony CRT; 0 masku vypne</string>
 	<string id="options.video.pal_effects_header">Efekty PAL</string>

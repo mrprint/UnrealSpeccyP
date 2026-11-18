@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Visas ekranas</string>
 	<string id="tip.menu.view.full_screen">Perjungti visą ekraną</string>
 	<string id="menu.view.prefer_pal_refresh">Natūralus atnaujinimo dažnis</string>
-	<string id="tip.menu.view.prefer_pal_refresh">Visame ekrane perjungia vaizdą į režimą, artimą emuliuojamam kadrų dažniui</string>
+	<string id="tip.menu.view.prefer_pal_refresh">Visame ekrane perjungia vaizdą į režimą, artimą emuliuojamam kadrų dažniui.
+Jei režimas iš tikrųjų pakeičiamas, ekranas kelioms sekundėms užgesta, kol jis iš naujo susinchronizuojamas.</string>
 	<string id="menu.device">Įrenginys</string>
 	<string id="menu.device.start_stop_tape">Juosta</string>
 	<string id="tip.menu.device.start_stop_tape">Paleisti arba sustabdyti juostą</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT linijos</string>
 	<string id="tip.options.video.scanlines">Imituoti CRT linijas</string>
 	<string id="options.video.prefer_pal_refresh">Natūralus atnaujinimo dažnis</string>
-	<string id="tip.options.video.prefer_pal_refresh">Visame ekrane perjungia vaizdą į režimą, artimą emuliuojamam kadrų dažniui</string>
+	<string id="tip.options.video.prefer_pal_refresh">Visame ekrane perjungia vaizdą į režimą, artimą emuliuojamam kadrų dažniui.
+Jei režimas iš tikrųjų pakeičiamas, ekranas kelioms sekundėms užgesta, kol jis iš naujo susinchronizuojamas.</string>
 	<string id="options.video.crt_mask_scale">CRT kaukės mastelis</string>
 	<string id="tip.options.video.crt_mask_scale">Imituojamos CRT fosforo kaukės stulpelių plotis; 0 išjungia kaukę</string>
 	<string id="options.video.pal_effects_header">PAL efektai</string>

@@ -545,7 +545,8 @@ static void ApplyStyle(float dpi_scale, eSystemTheme theme)
 // Its only state is the text buffer below - a distinct concern from
 // ImGuiBackend's lifecycle/DPI/font/theme state further down - plus the
 // timestamp of the last Set(), which the fullscreen variant (DrawToast())
-// needs and the persistent one does not.
+// needs and the persistent one does not, and the time taken off that
+// timestamp for a fullscreen modeset (see SubtractShownTime()).
 //
 // Two ways of showing the same text: as the permanent line in windowed mode,
 // and as a transient message in fullscreen, where the picture owns the whole
@@ -569,6 +570,20 @@ public:
 		m_shown_ms = SDL_GetTicks(); // when this message was posted: the toast's clock.
 			// Unsigned subtraction, so it stays correct across SDL_GetTicks()'s wrap
 			// at ~49 days - the same reason the theme check above uses it.
+		m_shown_discount_ms = 0; // a new message gets its whole window, including any
+			// time taken off the clock by the previous one.
+	}
+
+	// Takes `ms` off the time this message counts as having been on display, so
+	// that the same window is what remains for after a fullscreen modeset ends
+	// (see the comment on the field below and the call in
+	// sdl2_desktop_video.cpp's ApplyFullScreen()). It does not change when the
+	// message was posted, only how much of its life is still ahead of it.
+	// Read by DrawToast(), which clamps the result rather than letting the
+	// unsigned subtraction wrap.
+	void SubtractShownTime(unsigned int ms)
+	{
+		m_shown_discount_ms = ms;
 	}
 
 	void Draw() const
@@ -601,7 +616,14 @@ public:
 	{
 		if(m_text[0] == '\0')
 			return;
-		const Uint32 age = SDL_GetTicks() - m_shown_ms;
+		// Clamped rather than wrapped: with a modeset discount in effect the
+		// subtracted time can be larger than the time actually elapsed, and a
+		// wrap would read that as "this message is already done". Clamping keeps
+		// the phases in order instead, so the message starts its window from the
+		// beginning - which is what a black panel needs it to do, see
+		// SubtractShownTime().
+		Uint32 age = SDL_GetTicks() - m_shown_ms;
+		age = (age > m_shown_discount_ms) ? age - m_shown_discount_ms : 0;
 		if(age >= kToastFadeInMs + kToastHoldMs + kToastFadeOutMs)
 			return; // this message already had its turn; the next Set() starts a new one
 		float alpha = 1.0f;
@@ -645,6 +667,7 @@ public:
 private:
 	char m_text[256] = "";
 	Uint32 m_shown_ms = 0; // when the last message was posted; only the toast variant reads it
+	Uint32 m_shown_discount_ms = 0; // time taken off that clock; see SubtractShownTime()
 };
 
 static StatusBar g_status_bar;
@@ -1016,6 +1039,11 @@ void OptionSliderInt(const char* option_name, const char* label, int lo, int hi)
 void SetStatusText(const char* text)
 {
 	g_status_bar.Set(text);
+}
+
+void SubtractStatusMessageShownTime(unsigned int ms)
+{
+	g_status_bar.SubtractShownTime(ms);
 }
 
 void Init(SDL_Window* window, SDL_GLContext context)

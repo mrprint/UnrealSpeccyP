@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Цео екран</string>
 	<string id="tip.menu.view.full_screen">Укључи/искључи цео екран</string>
 	<string id="menu.view.prefer_pal_refresh">Изворно освежавање</string>
-	<string id="tip.menu.view.prefer_pal_refresh">У целом екрану пребацује приказ на режим близак емулираној фреквенцији кадра</string>
+	<string id="tip.menu.view.prefer_pal_refresh">У целом екрану пребацује приказ на режим близак емулираној фреквенцији кадра.
+Ако се режим заиста промени, екран на неколико секунди потамни док се приказ поново усклади.</string>
 	<string id="menu.device">Уређај</string>
 	<string id="menu.device.start_stop_tape">Трака</string>
 	<string id="tip.menu.device.start_stop_tape">Покрени или заустави траку</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT линије</string>
 	<string id="tip.options.video.scanlines">Симулирај CRT линије</string>
 	<string id="options.video.prefer_pal_refresh">Изворно освежавање</string>
-	<string id="tip.options.video.prefer_pal_refresh">У целом екрану пребацује приказ на режим близак емулираној фреквенцији кадра</string>
+	<string id="tip.options.video.prefer_pal_refresh">У целом екрану пребацује приказ на режим близак емулираној фреквенцији кадра.
+Ако се режим заиста промени, екран на неколико секунди потамни док се приказ поново усклади.</string>
 	<string id="options.video.crt_mask_scale">Размера CRT маске</string>
 	<string id="tip.options.video.crt_mask_scale">Ширина колона симулиране CRT маске фосфора; 0 искључује маску</string>
 	<string id="options.video.pal_effects_header">PAL ефекти</string>

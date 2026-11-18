@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Πλήρης οθόνη</string>
 	<string id="tip.menu.view.full_screen">Εναλλαγή πλήρους οθόνης</string>
 	<string id="menu.view.prefer_pal_refresh">Εγγενής ρυθμός ανανέωσης</string>
-	<string id="tip.menu.view.prefer_pal_refresh">Σε πλήρη οθόνη, αλλάζει την οθόνη σε λειτουργία κοντά στον ρυθμό εικόνων της προσομοίωσης</string>
+	<string id="tip.menu.view.prefer_pal_refresh">Σε πλήρη οθόνη, αλλάζει την οθόνη σε λειτουργία κοντά στον ρυθμό εικόνων της προσομοίωσης.
+Αν όντως αλλάξει η λειτουργία, η οθόνη μαυρίζει για μερικά δευτερόλεπτα έως ότου συγχρονιστεί ξανά.</string>
 	<string id="menu.device">Συσκευή</string>
 	<string id="menu.device.start_stop_tape">Ταινία</string>
 	<string id="tip.menu.device.start_stop_tape">Έναρξη ή διακοπή της ταινίας</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Γραμμές CRT</string>
 	<string id="tip.options.video.scanlines">Προσομοίωση γραμμών CRT</string>
 	<string id="options.video.prefer_pal_refresh">Εγγενής ρυθμός ανανέωσης</string>
-	<string id="tip.options.video.prefer_pal_refresh">Σε πλήρη οθόνη, αλλάζει την οθόνη σε λειτουργία κοντά στον ρυθμό εικόνων της προσομοίωσης</string>
+	<string id="tip.options.video.prefer_pal_refresh">Σε πλήρη οθόνη, αλλάζει την οθόνη σε λειτουργία κοντά στον ρυθμό εικόνων της προσομοίωσης.
+Αν όντως αλλάξει η λειτουργία, η οθόνη μαυρίζει για μερικά δευτερόλεπτα έως ότου συγχρονιστεί ξανά.</string>
 	<string id="options.video.crt_mask_scale">Κλίμακα μάσκας CRT</string>
 	<string id="tip.options.video.crt_mask_scale">Πλάτος των στηλών της προσομοιωμένης μάσκας φωσφόρου CRT· το 0 απενεργοποιεί τη μάσκα</string>
 	<string id="options.video.pal_effects_header">Εφέ PAL</string>

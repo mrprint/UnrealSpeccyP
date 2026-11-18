@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Ecran complet</string>
 	<string id="tip.menu.view.full_screen">Comută ecranul complet</string>
 	<string id="menu.view.prefer_pal_refresh">Rată de reîmprospătare nativă</string>
-	<string id="tip.menu.view.prefer_pal_refresh">În ecran complet, comută afișajul la un mod apropiat de rata de câmp emulată</string>
+	<string id="tip.menu.view.prefer_pal_refresh">În ecran complet, comută afișajul la un mod apropiat de rata de câmp emulată.
+Dacă modul chiar se schimbă, ecranul rămâne negru câteva secunde până ce panoul se resincronizează.</string>
 	<string id="menu.device">Dispozitiv</string>
 	<string id="menu.device.start_stop_tape">Bandă</string>
 	<string id="tip.menu.device.start_stop_tape">Pornește sau oprește banda</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">Linii CRT</string>
 	<string id="tip.options.video.scanlines">Simulează liniile CRT</string>
 	<string id="options.video.prefer_pal_refresh">Rată de reîmprospătare nativă</string>
-	<string id="tip.options.video.prefer_pal_refresh">În ecran complet, comută afișajul la un mod apropiat de rata de câmp emulată</string>
+	<string id="tip.options.video.prefer_pal_refresh">În ecran complet, comută afișajul la un mod apropiat de rata de câmp emulată.
+Dacă modul chiar se schimbă, ecranul rămâne negru câteva secunde până ce panoul se resincronizează.</string>
 	<string id="options.video.crt_mask_scale">Scară mască CRT</string>
 	<string id="tip.options.video.crt_mask_scale">Lățimea coloanelor măștii de fosfor CRT simulate; 0 dezactivează masca</string>
 	<string id="options.video.pal_effects_header">Efecte PAL</string>

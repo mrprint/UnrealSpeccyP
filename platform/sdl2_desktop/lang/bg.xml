@@ -36,7 +36,8 @@
 	<string id="menu.view.full_screen">Цял екран</string>
 	<string id="tip.menu.view.full_screen">Превключва на цял екран</string>
 	<string id="menu.view.prefer_pal_refresh">Родна честота на опресняване</string>
-	<string id="tip.menu.view.prefer_pal_refresh">В цял екран превключва дисплея към режим, близък до честотата на емулирания кадър</string>
+	<string id="tip.menu.view.prefer_pal_refresh">В цял екран превключва дисплея към режим, близък до честотата на емулирания кадър.
+Ако режимът наистина се смени, екранът угасва за няколко секунди, докато дисплеят се престрои.</string>
 	<string id="menu.device">Устройство</string>
 	<string id="menu.device.start_stop_tape">Лента</string>
 	<string id="tip.menu.device.start_stop_tape">Старт или стоп на лентата</string>
@@ -133,7 +134,8 @@
 	<string id="options.video.scanlines">CRT линии</string>
 	<string id="tip.options.video.scanlines">Имитира CRT линии</string>
 	<string id="options.video.prefer_pal_refresh">Родна честота на опресняване</string>
-	<string id="tip.options.video.prefer_pal_refresh">В цял екран превключва дисплея към режим, близък до честотата на емулирания кадър</string>
+	<string id="tip.options.video.prefer_pal_refresh">В цял екран превключва дисплея към режим, близък до честотата на емулирания кадър.
+Ако режимът наистина се смени, екранът угасва за няколко секунди, докато дисплеят се престрои.</string>
 	<string id="options.video.crt_mask_scale">Мащаб на CRT маската</string>
 	<string id="tip.options.video.crt_mask_scale">Широчина на колоните на симулираната CRT маска на луминофора; 0 изключва маската</string>
 	<string id="options.video.pal_effects_header">PAL ефекти</string>
