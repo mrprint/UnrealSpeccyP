@@ -554,9 +554,10 @@ static void ApplyStyle(float dpi_scale, eSystemTheme theme)
 // ---------------------------------------------------------------------------
 
 // How long the transient variant keeps a message up, in milliseconds. It is
-// not switched on and off: it comes in, holds, and leaves, so that a message
-// posted by a hotkey does not blink out before it can be read.
-static constexpr Uint32 kToastFadeInMs  = 150;  // coming in
+// not switched on and off: it appears at once, holds, and leaves, so that a
+// message posted by a hotkey does not blink out before it can be read. It
+// appears at once on purpose: a message is a reply to a keypress, and a fade
+// in front of it reads as a lagged response rather than as an arrival.
 static constexpr Uint32 kToastHoldMs    = 3000; // readable
 static constexpr Uint32 kToastFadeOutMs = 600;  // leaving
 static constexpr int    kToastOutline   = 1;    // glyph outline, in pixels - see DrawToast()
@@ -624,13 +625,11 @@ public:
 		// SubtractShownTime().
 		Uint32 age = SDL_GetTicks() - m_shown_ms;
 		age = (age > m_shown_discount_ms) ? age - m_shown_discount_ms : 0;
-		if(age >= kToastFadeInMs + kToastHoldMs + kToastFadeOutMs)
+		if(age >= kToastHoldMs + kToastFadeOutMs)
 			return; // this message already had its turn; the next Set() starts a new one
-		float alpha = 1.0f;
-		if(age < kToastFadeInMs)
-			alpha = (float)age / (float)kToastFadeInMs;
-		else if(age >= kToastFadeInMs + kToastHoldMs)
-			alpha = 1.0f - (float)(age - kToastFadeInMs - kToastHoldMs) / (float)kToastFadeOutMs;
+		float alpha = 1.0f; // full from the first frame: nothing fades in
+		if(age >= kToastHoldMs)
+			alpha = 1.0f - (float)(age - kToastHoldMs) / (float)kToastFadeOutMs;
 		if(alpha <= 0.0f)
 			return;
 
