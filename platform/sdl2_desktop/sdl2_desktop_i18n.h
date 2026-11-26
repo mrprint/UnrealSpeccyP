@@ -31,13 +31,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //  About window, Options dialog, file browser, gamepad panel).
 //
 //  Translations live as plain data files, res/lang/<code>.xml. Unlike
-//  res/font and res/rom, this is NOT the shared top-level res/ tree every
-//  platform's packaging pulls from - it's specific to this one
-//  platform's ImGui UI, so the tracked source is platform/sdl2_desktop/
-//  lang/, and res/lang/ is a build output that ends up next to the
-//  running binary itself (not the shared source tree, and not found via
-//  a cwd-relative path the way res/font is - see ResolveLangDir() in the
-//  .cpp for why). See the sdl2_desktop_lang custom target in
+//  res/rom, this is NOT the shared top-level res/ tree every platform's
+//  packaging pulls from - it's specific to this one platform's ImGui UI,
+//  so the tracked source is platform/sdl2_desktop/lang/ (the ImGui UI's
+//  TTF works exactly the same way, from platform/sdl2_desktop/font/), and
+//  res/lang/ is a build output that ends up next to the running binary
+//  itself (not the shared source tree, and not found via a cwd-relative
+//  path the way res/rom is - see ResolveLangDir() in the .cpp for why).
+//  See the sdl2_desktop_resources custom target in
 //  build/cmake/CMakeLists.txt for the build side of this, and .gitignore
 //  for why res/lang/ itself isn't tracked.
 //

@@ -1,0 +1,11 @@
+#ifndef APP_MANIFEST
+#define RT_MANIFEST 24
+#define APP_MANIFEST 1
+#endif
+// This platform's own manifest (Windows 7 as the minimum supported OS), not
+// the shared build/win/style.manifest: see sdl2_desktop.manifest next to this
+// file. Paths below are relative to this .rc.
+APP_MANIFEST RT_MANIFEST "sdl2_desktop.manifest"
+
+// The icon is still the shared project one.
+unreal_speccy_portable ICON "../../build/win/unreal_speccy_portable.ico"

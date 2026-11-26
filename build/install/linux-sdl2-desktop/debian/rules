@@ -47,12 +47,15 @@ override_dh_auto_install:
 	fi
 	rmdir debian/tmp/usr/bin 2>/dev/null || true
 
-	# --- res/ (ROMs, fonts) next to the binary ---
+	# --- res/ (ROMs, the ui bitmap font) next to the binary ---
 	cp -a res debian/tmp/$(LIBDIR)/
-	# --- res/lang (this platform's UI translations - not part of the
-	#     shared res/ above, see the sdl2_desktop_lang custom target in
-	#     build/cmake/CMakeLists.txt for why) ---
-	cp -a platform/sdl2_desktop/lang debian/tmp/$(LIBDIR)/res/lang
+	# --- res/lang and res/font (this platform's UI translations and the
+	#     ImGui UI's TTF - not part of the shared res/ above, see the
+	#     sdl2_desktop_resources custom target in build/cmake/CMakeLists.txt
+	#     for why) ---
+	mkdir -p debian/tmp/$(LIBDIR)/res/lang debian/tmp/$(LIBDIR)/res/font
+	cp -a platform/sdl2_desktop/lang/. debian/tmp/$(LIBDIR)/res/lang
+	cp -a platform/sdl2_desktop/font/. debian/tmp/$(LIBDIR)/res/font
 
 	# --- launcher script in /usr/bin ---
 	install -D -m 755 debian/unreal-speccy-portable-sdl2-desktop.launcher \

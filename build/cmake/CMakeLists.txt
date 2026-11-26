@@ -57,6 +57,9 @@ endif(NOT UWP)
 #what the program really imports is checked by build/win/check_win7_imports.py.
 if(WINDOWS_TARGET_WIN7)
 add_definitions(-D_WIN32_WINNT=0x0601 -DNTDDI_VERSION=0x06010000)
+if(NOT USE_SDL2_DESKTOP)
+	message(WARNING "WINDOWS_TARGET_WIN7 is on for a platform other than sdl2_desktop: the Windows 7 supportedOS manifest block lives in platform/sdl2_desktop/sdl2_desktop.manifest, so this build's exe gets the shared build/win/style.manifest without it (only the compile-time API target is set here).")
+endif(NOT USE_SDL2_DESKTOP)
 endif(WINDOWS_TARGET_WIN7)
 endif(MSVC)
 
@@ -809,9 +812,15 @@ endif()
 #Same icon resource platform/wxwidgets' Windows build embeds (see
 #platform/sdl2_desktop/sdl2_desktop_video.cpp's InitVideo(), which pulls it
 #back out via ExtractIconExA() for the window/system-menu/taskbar icon).
+#The icon stays shared in build/win, but this platform embeds it through its
+#own .rc: the manifest that goes with it declares Windows 7 as the minimum OS
+#(WINDOWS_TARGET_WIN7 above), which is this platform's business, not the other
+#Windows platforms'. Hence platform/sdl2_desktop/sdl2_desktop.rc +
+#platform/sdl2_desktop/sdl2_desktop.manifest instead of the shared
+#build/win/unreal_speccy_portable.rc + build/win/style.manifest.
 IF(WIN32)
-SET(SRCRES "../win/unreal_speccy_portable.rc")
-source_group("platform\\win\\res" FILES ${SRCRES})
+SET(SRCRES "../../platform/sdl2_desktop/sdl2_desktop.rc")
+source_group("platform\\sdl2_desktop" FILES ${SRCRES})
 ENDIF(WIN32)
 
 #GLEW + desktop OpenGL - same pattern as USE_WX_WIDGETS above.
@@ -912,18 +921,19 @@ if(WIN32)
 	endif(MSVC)
 endif(WIN32)
 
-#Localization data (res/lang/*.xml - see sdl2_desktop_i18n.h) is specific
-#to this platform's ImGui UI, so unlike res/rom and res/font it does NOT
-#live in the shared top-level res/ tree (other platforms - iOS, Android,
-#UWP, the wx GUI - don't read it at runtime and shouldn't ship it). Its
-#tracked source location is platform/sdl2_desktop/lang/.
+#Platform-owned data: the localization files (res/lang/*.xml - see
+#sdl2_desktop_i18n.h) and the ImGui UI's TTF (res/font/Roboto-Regular.ttf -
+#see LoadFont() in sdl2_desktop_imgui.cpp) are specific to this platform's
+#ImGui UI, so unlike res/rom they do NOT live in the shared top-level res/
+#tree (other platforms - iOS, Android, UWP, the wx GUI - don't read them at
+#runtime and shouldn't ship them). Their tracked source locations are
+#platform/sdl2_desktop/lang/ and platform/sdl2_desktop/font/.
 #
-#This copies it into res/lang/ next to the *built binary* -
-#$<TARGET_FILE_DIR:...>, this target's own output directory - rather than
+#This copies them into res/lang/ and res/font/ next to the *built binary* -
+#the TARGET_FILE_DIR of this target, its own output directory - rather than
 #anywhere under the shared source tree. That's a deliberate difference
-#from res/font and res/rom, which do sit in the shared top-level res/ and
-#are found via a plain cwd-relative "res/font" (see LoadFont() in
-#sdl2_desktop_imgui.cpp): an earlier version of this put res/lang there
+#from res/rom, which does sit in the shared top-level res/ and is found via
+#a plain cwd-relative "res/rom": an earlier version of this put res/lang
 #too, and that broke in practice, twice - once as a packaged wx/plain-SDL2
 #build silently bundling a leftover res/lang from an earlier sdl2_desktop
 #package built from the same checkout, and once as a plain (non-package)
@@ -938,20 +948,23 @@ endif(WIN32)
 #invocation, packaged or not. sdl2_desktop_i18n.cpp resolves the matching
 #runtime path itself, via SDL_GetBasePath() (the directory the running
 #binary actually lives in) rather than assuming cwd - see its own comment.
-add_custom_target(sdl2_desktop_lang ALL
+add_custom_target(sdl2_desktop_resources ALL
 	COMMAND ${CMAKE_COMMAND} -E copy_directory
 		"${CMAKE_CURRENT_SOURCE_DIR}/../../platform/sdl2_desktop/lang"
 		"$<TARGET_FILE_DIR:${PROJECT}>/res/lang"
-	COMMENT "Copying sdl2_desktop localization files into res/lang")
-#No add_dependencies(${PROJECT} sdl2_desktop_lang) here, deliberately: the
+	COMMAND ${CMAKE_COMMAND} -E copy_directory
+		"${CMAKE_CURRENT_SOURCE_DIR}/../../platform/sdl2_desktop/font"
+		"$<TARGET_FILE_DIR:${PROJECT}>/res/font"
+	COMMENT "Copying sdl2_desktop localization and font files next to the built binary")
+#No add_dependencies(${PROJECT} sdl2_desktop_resources) here, deliberately: the
 #$<TARGET_FILE_DIR:${PROJECT}> generator expression above already makes
-#sdl2_desktop_lang implicitly depend on ${PROJECT} (CMake needs to know
+#sdl2_desktop_resources implicitly depend on ${PROJECT} (CMake needs to know
 #where ${PROJECT} will end up before it can evaluate that path), so
 #adding the reverse edge as well would be a cycle - confirmed the hard
 #way: CMake's Generate step fails outright ("strongly connected
 #component") rather than quietly picking one order. The implicit edge
 #alone is sufficient and actually gives the ordering this needs for free:
-#since sdl2_desktop_lang is ALL, a plain `cmake --build .` builds it
+#since sdl2_desktop_resources is ALL, a plain `cmake --build .` builds it
 #regardless, and because it depends on ${PROJECT}, it always runs after
 #${PROJECT} is fully linked - there's no real ordering requirement in the
 #other direction to lose (these are static XML files, nothing ${PROJECT}
@@ -959,7 +972,8 @@ add_custom_target(sdl2_desktop_lang ALL
 
 #Packaged (CPack/MSI, and the Linux/Fedora sdl2_desktop packages) go
 #through install() instead of the build output directory above - sourced
-#the same way, straight from platform/sdl2_desktop/lang/, so none of them
+#the same way, straight from platform/sdl2_desktop/lang/ and
+#platform/sdl2_desktop/font/, so none of them
 #depend on (or touch) the shared res/ install() a few hundred lines down
 #at all, which is what makes that one safe to leave as a plain,
 #unmodified install(DIRECTORY "../../res" ...): there is nothing
@@ -984,6 +998,7 @@ add_custom_target(sdl2_desktop_lang ALL
 #instead - but is not something to guess about and change unprompted.
 if(WIN32)
 install(DIRECTORY "../../platform/sdl2_desktop/lang" DESTINATION "res")
+install(DIRECTORY "../../platform/sdl2_desktop/font" DESTINATION "res")
 endif(WIN32)
 
 #GCC < 9 ships std::filesystem in a separate library instead of libstdc++ proper.
@@ -1033,12 +1048,12 @@ endif()
 #RESULT is captured only so a fallback is visible in the configure log
 #instead of silently changing behaviour with no trace.
 
-#res/font, res/rom, and anything else that ever joins the shared
+#res/rom, and anything else that ever joins the shared
 #top-level res/ tree - linked individually, one per subdirectory, rather
 #than the whole res/ folder in one link. That's deliberate, not just
-#more verbose for no reason: res/lang (below) is a *different* origin
-#(platform/sdl2_desktop/lang/, not the shared res/ tree at all - see the
-#sdl2_desktop_lang custom target above for why), and creating a nested
+#more verbose for no reason: res/lang and res/font (below) are *different*
+#origins (platform/sdl2_desktop/lang/ and platform/sdl2_desktop/font/, not
+#the shared res/ tree at all - see the sdl2_desktop_resources custom target above for why), and creating a nested
 #ROMFS_DIR/res/lang path underneath a single link of the *whole* res/
 #folder would silently write through that link into the real, shared
 #res/ directory instead of ROMFS_DIR - exactly the kind of accidental
@@ -1048,12 +1063,23 @@ file(GLOB _res_subdirs "${CMAKE_CURRENT_SOURCE_DIR}/../../res/*")
 foreach(_res_subdir ${_res_subdirs})
 	if(IS_DIRECTORY "${_res_subdir}")
 		get_filename_component(_res_subdir_name "${_res_subdir}" NAME)
+		if(_res_subdir_name STREQUAL "font")
+			continue() # res/font is only shared for spxtrm4f.fnt (the ui/ bitmap font); this platform's TTF comes from its own folder below
+		endif()
 		file(CREATE_LINK "${_res_subdir}" "${ROMFS_DIR}/res/${_res_subdir_name}" SYMBOLIC COPY_ON_ERROR RESULT _res_link_result)
 		if(NOT _res_link_result EQUAL 0)
 			message(STATUS "romfs/res/${_res_subdir_name}: couldn't create a symlink (${_res_link_result}), copied instead")
 		endif()
 	endif()
 endforeach()
+
+#res/font: the ImGui UI's TTF lives in the platform folder, not in the shared
+#res/ tree (see the sdl2_desktop_resources custom target above), so it is
+#linked here straight from platform/sdl2_desktop/font/.
+file(CREATE_LINK "${CMAKE_CURRENT_SOURCE_DIR}/../../platform/sdl2_desktop/font" "${ROMFS_DIR}/res/font" SYMBOLIC COPY_ON_ERROR RESULT _font_link_result)
+if(NOT _font_link_result EQUAL 0)
+	message(STATUS "romfs/res/font: couldn't create a symlink (${_font_link_result}), copied instead")
+endif()
 
 #res/lang: sourced straight from platform/sdl2_desktop/lang/, same as the
 #Windows install() and the Flatpak manifest - never through the shared
@@ -1141,10 +1167,11 @@ foreach(_lib ${THIRDPARTY_LIBRARIES})
 endforeach(_lib)
 install(FILES ${THIRDPARTY_LIBRARIES_INSTALL} DESTINATION ".")
 #Shared by three platforms (see the if() this whole block is under).
-#Nothing res/lang-shaped can ever end up under the shared top-level res/
-#any more (see the sdl2_desktop_lang custom target above for why, and
-#what changed), so this needs no special-casing for it - a plain,
-#unmodified directory install, same as res/font and res/rom always were.
+#Nothing res/lang- or res/font/Roboto-shaped can ever end up under the
+#shared top-level res/ any more (see the sdl2_desktop_resources custom
+#target above for why, and what changed), so this needs no special-casing
+#for it - a plain, unmodified directory install. Shared res/font still
+#holds spxtrm4f.fnt, the bitmap font ui/ uses, which every platform reads.
 install(DIRECTORY "../../res" DESTINATION ".")
 set(CPACK_PACKAGE_NAME "Unreal Speccy Portable")
 set(CPACK_PACKAGE_VENDOR djdron)

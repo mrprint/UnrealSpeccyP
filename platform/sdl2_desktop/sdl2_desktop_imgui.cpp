@@ -750,8 +750,9 @@ void ImGuiBackend::LoadFont(float dpi_scale)
 	//    specific font happens to include exactly these four even though
 	//    it doesn't cover the rest of that block (checked below).
 	//
-	// Verified against the actual shipped res/font/Roboto-Regular.ttf with
-	// fontTools (TTFont(...).getBestCmap()) rather than assumed from
+	// Verified against the actual shipped font, platform/sdl2_desktop/font/
+	// Roboto-Regular.ttf, with fontTools (TTFont(...).getBestCmap()) rather
+	// than assumed from
 	// Roboto's general reputation: Latin Extended-A is 128/128 present,
 	// the four Romanian codepoints above are present, and modern Greek is
 	// complete apart from U+03A2, which isn't a real letter - Unicode
@@ -771,10 +772,24 @@ void ImGuiBackend::LoadFont(float dpi_scale)
 		builder.BuildRanges(&s_glyph_ranges);
 	}
 
-	const char* font_path = "res/font/Roboto-Regular.ttf";
+	// The TTF belongs to this platform (platform/sdl2_desktop/font/), not to
+	// the shared res/ tree - the build drops a copy of it next to the binary
+	// (sdl2_desktop_resources in build/cmake/CMakeLists.txt), so look for it
+	// where the running executable actually lives, the same way
+	// sdl2_desktop_i18n.cpp finds res/lang. The old cwd-relative path is kept
+	// as a fallback for the cases SDL_GetBasePath() can't answer.
+	static const char* k_font_path = "res/font/Roboto-Regular.ttf";
+	std::string font_path;
+	if(char* base = SDL_GetBasePath())
+	{
+		font_path = std::string(base) + k_font_path;
+		SDL_free(base);
+	}
 	ImFont* font = nullptr;
-	if(FileExists(font_path))
-		font = io.Fonts->AddFontFromFileTTF(font_path, 18.0f * dpi_scale, &cfg, s_glyph_ranges.Data);
+	if(FileExists(font_path.c_str()))
+		font = io.Fonts->AddFontFromFileTTF(font_path.c_str(), 18.0f * dpi_scale, &cfg, s_glyph_ranges.Data);
+	if(!font && FileExists(k_font_path))
+		font = io.Fonts->AddFontFromFileTTF(k_font_path, 18.0f * dpi_scale, &cfg, s_glyph_ranges.Data);
 	if(!font)
 		io.Fonts->AddFontDefault(); // built-in font ignores cfg (fixed-size bitmap), but it's only a fallback for a missing TTF
 

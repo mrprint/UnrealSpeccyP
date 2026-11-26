@@ -66,13 +66,14 @@ namespace {
 
 // Where res/lang/*.xml actually live at runtime - next to the running
 // executable itself, NOT relative to whatever the current working
-// directory happens to be (unlike res/font and res/rom, which do rely on
-// cwd == the directory the binary was launched from - see LoadFont() in
-// sdl2_desktop_imgui.cpp). That's deliberate: build/cmake/CMakeLists.txt
-// writes res/lang/ into this platform's own build output directory
-// (right next to the built binary), never into the shared top-level
-// res/ any other platform's build might also read from - see the
-// sdl2_desktop_lang custom target there for the full reasoning.
+// directory happens to be (res/rom still is - it sits in the shared
+// top-level res/ tree). That's deliberate: build/cmake/CMakeLists.txt
+// writes res/lang/ (and this platform's res/font/) into this platform's own
+// build output directory (right next to the built binary), never into the
+// shared top-level res/ any other platform's build might also read from -
+// see the sdl2_desktop_resources custom target there for the full
+// reasoning. LoadFont() in sdl2_desktop_imgui.cpp resolves this platform's
+// TTF the same way.
 //
 // SDL_GetBasePath() answers "where am I actually running from" directly
 // (GetModuleFileName on Windows, /proc/self/exe on Linux, etc.) without
