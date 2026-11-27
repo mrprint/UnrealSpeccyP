@@ -82,8 +82,15 @@ else
     exit 1
 fi
 
-# res/ (ROMs, the ui bitmap font) next to the binary
-cp -a res ${LIBDIR}/
+# res/ next to the binary: everything in the shared res/ except res/font.
+# The ui/ bitmap font (res/font/spxtrm4f.fnt) belongs to the ui/ platforms
+# and is not read by this one (its UI is the ImGui one in
+# platform/sdl2_desktop/), so it is not shipped in this package; res/font is
+# filled from the platform's own folder below.
+mkdir -p ${LIBDIR}/res
+for dir in res/*/; do
+    [ "$dir" = "res/font/" ] || cp -a "$dir" ${LIBDIR}/res/
+done
 # res/lang and res/font (this platform's UI translations and the ImGui UI's
 # TTF - not part of the shared res/ above, see the sdl2_desktop_resources
 # custom target in build/cmake/CMakeLists.txt for why)

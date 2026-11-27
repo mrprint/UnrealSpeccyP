@@ -124,7 +124,15 @@ cmake --build . %BUILD_ARGS%
 if errorlevel 1 goto build_failed
 popd
 
-xcopy /S /I /Y /Q "%RES_SRC%" "%BUILD_DIR%\Release\res"
+rem The shared res/ holds res/rom plus res/font/spxtrm4f.fnt, the ui/ bitmap font.
+rem Only the wx build's ui/ reads that font; the sdl2_desktop UI is ImGui and takes
+rem its TTF from platform/sdl2_desktop/font/ (copied next to the exe by the
+rem sdl2_desktop_resources target), so this platform's bundle ships the ROMs only.
+if "%BUILD_WX%"=="1" (
+    xcopy /S /I /Y /Q "%RES_SRC%" "%BUILD_DIR%\Release\res"
+) else (
+    xcopy /S /I /Y /Q "%RES_SRC%\rom" "%BUILD_DIR%\Release\res\rom"
+)
 if errorlevel 1 exit /b 1
 
 rem --- sdl2_desktop must run on Windows 7: nothing newer may be imported (python is optional;

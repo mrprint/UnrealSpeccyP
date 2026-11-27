@@ -1171,8 +1171,18 @@ install(FILES ${THIRDPARTY_LIBRARIES_INSTALL} DESTINATION ".")
 #shared top-level res/ any more (see the sdl2_desktop_resources custom
 #target above for why, and what changed), so this needs no special-casing
 #for it - a plain, unmodified directory install. Shared res/font still
-#holds spxtrm4f.fnt, the bitmap font ui/ uses, which every platform reads.
+#holds spxtrm4f.fnt, the bitmap font ui/ uses - but ui/ is compiled only
+#for the platforms that actually have it (see the ui/ glob near the top of
+#this file), and USE_SDL2_DESKTOP is not one of them: its UI is the ImGui
+#one in platform/sdl2_desktop/, which reads nothing but the TTF that the
+#install()/sdl2_desktop_resources target above put in res/font. So this
+#platform's installer gets the shared res/ without res/font at all, and
+#the other two keep shipping it exactly as before.
+if(USE_SDL2_DESKTOP)
+install(DIRECTORY "../../res" DESTINATION "." PATTERN "font" EXCLUDE)
+else()
 install(DIRECTORY "../../res" DESTINATION ".")
+endif(USE_SDL2_DESKTOP)
 set(CPACK_PACKAGE_NAME "Unreal Speccy Portable")
 set(CPACK_PACKAGE_VENDOR djdron)
 set(CPACK_PACKAGE_VERSION "0.0.90")
