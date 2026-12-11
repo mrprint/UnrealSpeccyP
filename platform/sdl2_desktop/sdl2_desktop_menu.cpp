@@ -383,6 +383,7 @@ bool HandleMenuShortcut(SDL_Event& e)
 		case SDLK_4: if(down) SetZoom(3);                return true;
 		case SDLK_g: if(down) ToggleBoolOption("gigascreen", Tr("status.gigascreen.on"), Tr("status.gigascreen.off")); return true;
 		case SDLK_s: if(down) ToggleBoolOption("scanlines", Tr("status.scanlines.on"), Tr("status.scanlines.off")); return true;
+		case SDLK_b: if(down && !LightweightShaderActive()) ToggleBoolOption("soft pixels", Tr("status.soft_pixels.on"), Tr("status.soft_pixels.off")); return true;
 		case SDLK_p: if(down && !LightweightShaderActive()) ToggleBoolOption("pal effects", Tr("status.pal_effects.on"), Tr("status.pal_effects.off")); return true;
 		case SDLK_r: if(down) ToggleBoolOption("Prefer PAL refresh", Tr("status.pal_refresh.on"), Tr("status.pal_refresh.off")); return true;
 		default: break;
@@ -582,7 +583,7 @@ void DrawMenuBar()
 				// Part of the full-quality shader: the item is disabled while the
 				// lightweight one is on (see LightweightShaderActive()).
 				ImGui::BeginDisabled(LightweightShaderActive());
-				if(ImGui::MenuItem(Tr("menu.view.soft_pixels"), nullptr, *op))
+				if(ImGui::MenuItem(Tr("menu.view.soft_pixels"), "Ctrl+Shift+B", *op))
 					ToggleBoolOption("soft pixels", Tr("status.soft_pixels.on"), Tr("status.soft_pixels.off"));
 				ItemTooltip("tip.menu.view.soft_pixels");
 				ImGui::EndDisabled();
