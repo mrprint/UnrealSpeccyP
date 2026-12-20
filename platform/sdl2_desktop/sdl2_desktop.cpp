@@ -244,14 +244,31 @@ bool Init()
 	// but very visible on fine periodic detail like the CRT phosphor-mask
 	// columns, and Windows applies it most aggressively to fullscreen/
 	// maximized windows (matching the "fullscreen only, any windowed size is
-	// fine" symptom). This SDL2 executable has no manifest at all, so DPI
-	// awareness must be declared explicitly. "permonitorv2" doesn't switch SDL
-	// to a virtualized
+	// fine" symptom). This platform's manifest (sdl2_desktop.manifest, embedded
+	// by sdl2_desktop.rc) declares PerMonitorV2 too; the hint is kept here so
+	// the declaration also holds for builds without that resource. It must be
+	// per-monitor, not system-aware: a system-aware process virtualizes its
+	// window on a monitor whose scale differs from the primary's, and the
+	// coordinates SDL hands to ClipCursor (from GetClientScreenRect) then no
+	// longer describe the rectangle Windows actually uses - the cursor grab
+	// can be left clipped after it is released. "permonitorv2" doesn't switch
+	// SDL to a virtualized
 	// coordinate system (unlike SDL_HINT_WINDOWS_DPI_SCALING), so it stays a
 	// no-op for every raw-pixel size/position value already used elsewhere in
 	// this file (op_window_state, SDL_GL_GetDrawableSize, ...). Ignored on
 	// non-Windows platforms.
 	SDL_SetHint(SDL_HINT_WINDOWS_DPI_AWARENESS, "permonitorv2");
+
+	// Relative mode confines the cursor to a 1x1 rect at the window's centre by
+	// default. For this 2D emulator that rect is unnecessary, and on a
+	// secondary monitor it is what makes a release failure leave the cursor
+	// visible but stuck: Windows clamps/ignores a centre outside the visible
+	// area, SDL's saved clip rect no longer matches the real one, and its
+	// "ungrab" check then does not call ClipCursor(NULL). Clipping to the whole
+	// client area instead keeps SDL's saved rect containing the real one, so
+	// releasing always clears the clip, and the cursor comes back where it was
+	// when the grab started.
+	SDL_SetHint(SDL_HINT_MOUSE_RELATIVE_MODE_CENTER, "0");
 
 #ifdef _WINAPI
 	// RAII: ConsoleModeGuard saves the console mode on construction (disabling
@@ -547,7 +564,21 @@ void Loop1()
 		{
 		case SDL_KEYDOWN:
 			if(!ui_want_keyboard)
+			{
+#ifdef SDL_USE_MOUSE
+				// ProcessKey() -> PreProcessKey() -> ProcessMouseGrab() is
+				// where Escape releases the grab. That path has no grab-change
+				// notification of its own (the mouse-event case below derives
+				// its message around ProcessMouse()), so the status message
+				// would otherwise stay at "Mouse captured".
+				const bool was_grabbed = SDL_GetWindowGrab(GetVideoWindow()) != SDL_FALSE;
 				ProcessKey(ge);
+				if(was_grabbed && SDL_GetWindowGrab(GetVideoWindow()) == SDL_FALSE)
+					xImGui::SetStatusText(xImGui::Tr("status.mouse_released"));
+#else
+				ProcessKey(ge);
+#endif//SDL_USE_MOUSE
+			}
 			break;
 		case SDL_KEYUP:
 			// Always, even while the UI has the keyboard: a key-up can only
